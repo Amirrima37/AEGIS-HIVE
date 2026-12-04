@@ -6,6 +6,9 @@
 [resource]
 script = ExtResource("1_script")
 id = &"shield_generator"
+toolbar_category = &"defense"
+toolbar_order = 150
+toolbar_tabs = PackedStringArray("support")
 display_name = "Генератор щита"
 description = "Проецирует гексагональный силовой купол, поглощающий внешний урон в радиусе 6 тайлов за счёт энергии."
 icon = ExtResource("2_sprite")
@@ -22,6 +25,7 @@ ore_consumption = 0
 materials_production = 0
 materials_consumption = 0
 population_capacity = 0
+workers_required = 3
 max_hp = 500
 allowed_layers = "any"
 is_structural = false
@@ -45,3 +49,6 @@ sensor_radius = 0.0
 repair_range = 8.0
 repair_rate = 0.0
 ammo_production = 0
+visual_cluster_group = &""
+supports_rotation = false
+anchor_sockets_id = &""

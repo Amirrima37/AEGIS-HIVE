@@ -7,6 +7,9 @@
 [resource]
 script = ExtResource("1_script")
 id = &"defense_wall"
+toolbar_category = &"defense"
+toolbar_order = 120
+toolbar_tabs = PackedStringArray("combat")
 display_name = "Бронестена"
 description = "Монолитная железобетонная бронестена. Блокирует проход и сдерживает натиск."
 icon = ExtResource("2_sprite")
@@ -47,3 +50,6 @@ sensor_radius = 0.0
 repair_range = 8.0
 repair_rate = 0.0
 ammo_production = 0
+visual_cluster_group = &"wall"
+supports_rotation = true
+anchor_sockets_id = &""

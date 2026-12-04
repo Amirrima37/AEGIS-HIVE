@@ -1,13 +1,26 @@
 extends Node
 
-var resources: Dictionary = {
+const STARTING_RESOURCES: Dictionary = {
 	"energy": 100,
 	"ore": 50,
 	"materials": 30,
 	"ammo": 0,
 	"population": 10,
-	"population_capacity": 50
+	"population_capacity": 50,
+	"entity_cores": 0,
+	"research_points": 0
 }
+
+var resources: Dictionary = STARTING_RESOURCES.duplicate()
+
+func reset_for_new_game() -> void:
+	resources = STARTING_RESOURCES.duplicate()
+	if not GameState.has_colony_config:
+		return
+	var overrides: Dictionary = GameState.new_game_config["starting_resources"]
+	var multiplier: float = GameState.new_game_config["resource_multiplier"]
+	for key in ["energy", "ore", "materials", "ammo", "population"]:
+		resources[key] = maxi(0, int(overrides.get(key, roundi(STARTING_RESOURCES[key] * multiplier))))
 
 func get_resource(res_name: String) -> int:
 	return resources.get(res_name, 0)

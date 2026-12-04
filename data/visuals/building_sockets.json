@@ -1,0 +1,1186 @@
+{
+  "schema_version": 1,
+  "projection": "dimetric_2_1_60_0_45",
+  "px_per_meter": 45.254834,
+  "buildings": {
+    "command_center": {
+      "tile_size": [
+        3,
+        3
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -1.74,
+          "y": 1.74,
+          "z": 5.16,
+          "u_px": 0.0,
+          "v_px": -257.91,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 1.74,
+          "y": 1.74,
+          "z": 5.16,
+          "u_px": 111.36,
+          "v_px": -202.23,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 1.74,
+          "y": -1.74,
+          "z": 5.16,
+          "u_px": 0.0,
+          "v_px": -146.55,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -1.74,
+          "y": -1.74,
+          "z": 5.16,
+          "u_px": -111.36,
+          "v_px": -202.23,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "fusion_reactor": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -1.16,
+          "y": 1.119,
+          "z": 1.204,
+          "u_px": -1.3,
+          "v_px": -83.66,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": 1.119,
+          "z": 1.204,
+          "u_px": 72.94,
+          "v_px": -46.54,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": -1.119,
+          "z": 1.204,
+          "u_px": 1.3,
+          "v_px": -10.72,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -1.16,
+          "y": -1.119,
+          "z": 1.204,
+          "u_px": -72.94,
+          "v_px": -47.84,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "quarry": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -1.16,
+          "y": 1.119,
+          "z": 2.064,
+          "u_px": -1.3,
+          "v_px": -117.36,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": 1.119,
+          "z": 2.064,
+          "u_px": 72.94,
+          "v_px": -80.24,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": -1.119,
+          "z": 2.064,
+          "u_px": 1.3,
+          "v_px": -44.42,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -1.16,
+          "y": -1.119,
+          "z": 2.064,
+          "u_px": -72.94,
+          "v_px": -81.54,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "factory": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -1.16,
+          "y": 1.119,
+          "z": 1.591,
+          "u_px": -1.3,
+          "v_px": -98.82,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": 1.119,
+          "z": 1.591,
+          "u_px": 72.94,
+          "v_px": -61.7,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": -1.119,
+          "z": 1.591,
+          "u_px": 1.3,
+          "v_px": -25.88,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -1.16,
+          "y": -1.119,
+          "z": 1.591,
+          "u_px": -72.94,
+          "v_px": -63.0,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "habitation_block": {
+      "tile_size": [
+        1,
+        1
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -0.58,
+          "y": 0.539,
+          "z": 2.365,
+          "u_px": -1.3,
+          "v_px": -110.6,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 0.58,
+          "y": 0.539,
+          "z": 2.365,
+          "u_px": 35.82,
+          "v_px": -92.04,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 0.58,
+          "y": -0.539,
+          "z": 2.365,
+          "u_px": 1.3,
+          "v_px": -74.78,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -0.58,
+          "y": -0.539,
+          "z": 2.365,
+          "u_px": -35.82,
+          "v_px": -93.34,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "habitation_block_2x2": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": 1.9,
+          "y": -0.5,
+          "z": 3.2,
+          "u_px": 44.8,
+          "v_px": -87.01,
+          "name": "SOCK_BRIDGE_0",
+          "kind": "bridge"
+        },
+        {
+          "x": 1.6,
+          "y": 0.8,
+          "z": 4.6,
+          "u_px": 76.8,
+          "v_px": -167.48,
+          "name": "SOCK_CABLE_0",
+          "kind": "cable"
+        },
+        {
+          "x": -0.8,
+          "y": 1.7,
+          "z": 4.8,
+          "u_px": 28.8,
+          "v_px": -228.12,
+          "name": "SOCK_CABLE_1",
+          "kind": "cable"
+        }
+      ]
+    },
+    "substation_2x2": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -1.2,
+          "y": 1.2,
+          "z": 3.1,
+          "u_px": 0.0,
+          "v_px": -159.89,
+          "name": "SOCK_CABLE_0.001",
+          "kind": "cable"
+        },
+        {
+          "x": 1.3,
+          "y": 0.9,
+          "z": 3.1,
+          "u_px": 70.4,
+          "v_px": -115.09,
+          "name": "SOCK_CABLE_1.001",
+          "kind": "cable"
+        },
+        {
+          "x": 0.0,
+          "y": -1.4,
+          "z": 2.4,
+          "u_px": -44.8,
+          "v_px": -71.66,
+          "name": "SOCK_CABLE_2",
+          "kind": "cable"
+        }
+      ]
+    },
+    "support_pillar": {
+      "tile_size": [
+        1,
+        1
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -0.58,
+          "y": 0.539,
+          "z": 3.32,
+          "u_px": -1.3,
+          "v_px": -148.01,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 0.58,
+          "y": 0.539,
+          "z": 3.32,
+          "u_px": 35.82,
+          "v_px": -129.45,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 0.58,
+          "y": -0.539,
+          "z": 3.32,
+          "u_px": 1.3,
+          "v_px": -112.19,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -0.58,
+          "y": -0.539,
+          "z": 3.32,
+          "u_px": -35.82,
+          "v_px": -130.75,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "excavation_rig": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -1.16,
+          "y": 1.16,
+          "z": 3.294,
+          "u_px": 0.0,
+          "v_px": -166.21,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": 1.16,
+          "z": 3.294,
+          "u_px": 74.24,
+          "v_px": -129.09,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": -1.16,
+          "z": 3.294,
+          "u_px": 0.0,
+          "v_px": -91.97,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -1.16,
+          "y": -1.16,
+          "z": 3.294,
+          "u_px": -74.24,
+          "v_px": -129.09,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "power_cable": {
+      "tile_size": [
+        1,
+        1
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -0.58,
+          "y": 0.58,
+          "z": 0.5,
+          "u_px": 0.0,
+          "v_px": -38.16,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 0.58,
+          "y": 0.58,
+          "z": 0.5,
+          "u_px": 37.12,
+          "v_px": -19.6,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 0.58,
+          "y": -0.58,
+          "z": 0.5,
+          "u_px": 0.0,
+          "v_px": -1.04,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -0.58,
+          "y": -0.58,
+          "z": 0.5,
+          "u_px": -37.12,
+          "v_px": -19.6,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "conveyor": {
+      "tile_size": [
+        1,
+        1
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -0.58,
+          "y": 0.58,
+          "z": 1.037,
+          "u_px": 0.0,
+          "v_px": -59.2,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 0.58,
+          "y": 0.58,
+          "z": 1.037,
+          "u_px": 37.12,
+          "v_px": -40.64,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 0.58,
+          "y": -0.58,
+          "z": 1.037,
+          "u_px": 0.0,
+          "v_px": -22.08,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -0.58,
+          "y": -0.58,
+          "z": 1.037,
+          "u_px": -37.12,
+          "v_px": -40.64,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "shaft_elevator": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -1.16,
+          "y": 1.16,
+          "z": 3.595,
+          "u_px": 0.0,
+          "v_px": -178.01,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": 1.16,
+          "z": 3.595,
+          "u_px": 74.24,
+          "v_px": -140.89,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": -1.16,
+          "z": 3.595,
+          "u_px": 0.0,
+          "v_px": -103.77,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -1.16,
+          "y": -1.16,
+          "z": 3.595,
+          "u_px": -74.24,
+          "v_px": -140.89,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "warehouse": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -1.147,
+          "y": 1.16,
+          "z": 2.705,
+          "u_px": 0.4,
+          "v_px": -142.92,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 1.207,
+          "y": 1.16,
+          "z": 2.705,
+          "u_px": 75.76,
+          "v_px": -105.24,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 1.207,
+          "y": -1.16,
+          "z": 2.705,
+          "u_px": 1.52,
+          "v_px": -68.12,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -1.147,
+          "y": -1.16,
+          "z": 2.705,
+          "u_px": -73.84,
+          "v_px": -105.8,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "defense_wall": {
+      "tile_size": [
+        1,
+        1
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -0.58,
+          "y": 0.58,
+          "z": 2.184,
+          "u_px": 0.0,
+          "v_px": -104.17,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 0.58,
+          "y": 0.58,
+          "z": 2.184,
+          "u_px": 37.12,
+          "v_px": -85.61,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 0.58,
+          "y": -0.58,
+          "z": 2.184,
+          "u_px": 0.0,
+          "v_px": -67.05,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -0.58,
+          "y": -0.58,
+          "z": 2.184,
+          "u_px": -37.12,
+          "v_px": -85.61,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "autocannon_turret": {
+      "tile_size": [
+        1,
+        1
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -0.58,
+          "y": 0.483,
+          "z": 1.182,
+          "u_px": -3.09,
+          "v_px": -63.36,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 0.58,
+          "y": 0.483,
+          "z": 1.182,
+          "u_px": 34.03,
+          "v_px": -44.8,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 0.58,
+          "y": -0.943,
+          "z": 1.182,
+          "u_px": -11.63,
+          "v_px": -21.97,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -0.58,
+          "y": -0.943,
+          "z": 1.182,
+          "u_px": -48.75,
+          "v_px": -40.53,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "heavy_railgun": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -1.16,
+          "y": 1.036,
+          "z": 1.402,
+          "u_px": -3.96,
+          "v_px": -90.08,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": 1.036,
+          "z": 1.402,
+          "u_px": 70.28,
+          "v_px": -52.96,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": -1.626,
+          "z": 1.402,
+          "u_px": -14.92,
+          "v_px": -10.36,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -1.16,
+          "y": -1.626,
+          "z": 1.402,
+          "u_px": -89.16,
+          "v_px": -47.48,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "shield_generator": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -1.16,
+          "y": 1.16,
+          "z": 2.356,
+          "u_px": 0.0,
+          "v_px": -129.47,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": 1.16,
+          "z": 2.356,
+          "u_px": 74.24,
+          "v_px": -92.35,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": -1.16,
+          "z": 2.356,
+          "u_px": 0.0,
+          "v_px": -55.23,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -1.16,
+          "y": -1.16,
+          "z": 2.356,
+          "u_px": -74.24,
+          "v_px": -92.35,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "munitions_factory": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -1.16,
+          "y": 1.16,
+          "z": 2.58,
+          "u_px": 0.0,
+          "v_px": -138.23,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": 1.16,
+          "z": 2.58,
+          "u_px": 74.24,
+          "v_px": -101.11,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": -1.16,
+          "z": 2.58,
+          "u_px": 0.0,
+          "v_px": -63.99,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -1.16,
+          "y": -1.16,
+          "z": 2.58,
+          "u_px": -74.24,
+          "v_px": -101.11,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "sensor_tower": {
+      "tile_size": [
+        1,
+        1
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -0.58,
+          "y": 0.58,
+          "z": 3.595,
+          "u_px": 0.0,
+          "v_px": -159.45,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 0.58,
+          "y": 0.58,
+          "z": 3.595,
+          "u_px": 37.12,
+          "v_px": -140.89,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 0.58,
+          "y": -0.58,
+          "z": 3.595,
+          "u_px": 0.0,
+          "v_px": -122.33,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -0.58,
+          "y": -0.58,
+          "z": 3.595,
+          "u_px": -37.12,
+          "v_px": -140.89,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "repair_depot": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -1.16,
+          "y": 1.16,
+          "z": 2.203,
+          "u_px": 0.0,
+          "v_px": -123.44,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": 1.16,
+          "z": 2.203,
+          "u_px": 74.24,
+          "v_px": -86.32,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": -1.16,
+          "z": 2.203,
+          "u_px": 0.0,
+          "v_px": -49.2,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -1.16,
+          "y": -1.16,
+          "z": 2.203,
+          "u_px": -74.24,
+          "v_px": -86.32,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "armor_deck": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/buildings_master.blend",
+      "sockets": [
+        {
+          "x": -1.16,
+          "y": 1.16,
+          "z": 0.57,
+          "u_px": 0.0,
+          "v_px": -59.45,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": 1.16,
+          "z": 0.57,
+          "u_px": 74.24,
+          "v_px": -22.33,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 1.16,
+          "y": -1.16,
+          "z": 0.57,
+          "u_px": 0.0,
+          "v_px": 14.79,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -1.16,
+          "y": -1.16,
+          "z": 0.57,
+          "u_px": -74.24,
+          "v_px": -22.33,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    },
+    "research_center": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/stage5_megaprojects_master.blend",
+      "sockets": [
+        {
+          "x": -1.38,
+          "y": 1.28,
+          "z": 1.98,
+          "u_px": -3.2,
+          "v_px": -120.16,
+          "name": "SOCK_CABLE_RC_0",
+          "kind": "cable"
+        },
+        {
+          "x": 1.06,
+          "y": -1.04,
+          "z": 1.98,
+          "u_px": 0.64,
+          "v_px": -44.0,
+          "name": "SOCK_CABLE_RC_1",
+          "kind": "cable"
+        }
+      ]
+    },
+    "planetary_shield": {
+      "tile_size": [
+        3,
+        3
+      ],
+      "source_blend": "assets/models/stage5_megaprojects_master.blend",
+      "sockets": [
+        {
+          "x": 1.527,
+          "y": 1.527,
+          "z": 1.89,
+          "u_px": 97.75,
+          "v_px": -74.07,
+          "name": "SOCK_CABLE_PS_0",
+          "kind": "cable"
+        },
+        {
+          "x": -1.527,
+          "y": 1.527,
+          "z": 1.89,
+          "u_px": 0.0,
+          "v_px": -122.95,
+          "name": "SOCK_CABLE_PS_1",
+          "kind": "cable"
+        },
+        {
+          "x": -1.527,
+          "y": -1.527,
+          "z": 1.89,
+          "u_px": -97.75,
+          "v_px": -74.07,
+          "name": "SOCK_CABLE_PS_2",
+          "kind": "cable"
+        },
+        {
+          "x": 1.527,
+          "y": -1.527,
+          "z": 1.89,
+          "u_px": 0.0,
+          "v_px": -25.2,
+          "name": "SOCK_CABLE_PS_3",
+          "kind": "cable"
+        }
+      ]
+    },
+    "deep_drill": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/stage5_megaprojects_master.blend",
+      "sockets": [
+        {
+          "x": -0.72,
+          "y": -0.72,
+          "z": 2.62,
+          "u_px": -46.08,
+          "v_px": -102.68,
+          "name": "SOCK_CABLE_DD_0",
+          "kind": "cable"
+        },
+        {
+          "x": 0.72,
+          "y": -0.72,
+          "z": 2.62,
+          "u_px": 0.0,
+          "v_px": -79.64,
+          "name": "SOCK_CABLE_DD_1",
+          "kind": "cable"
+        },
+        {
+          "x": 0.72,
+          "y": 0.72,
+          "z": 2.62,
+          "u_px": 46.08,
+          "v_px": -102.68,
+          "name": "SOCK_CABLE_DD_2",
+          "kind": "cable"
+        },
+        {
+          "x": -0.72,
+          "y": 0.72,
+          "z": 2.62,
+          "u_px": 0.0,
+          "v_px": -125.72,
+          "name": "SOCK_CABLE_DD_3",
+          "kind": "cable"
+        }
+      ]
+    },
+    "positron_accelerator": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/stage5_megaprojects_master.blend",
+      "sockets": [
+        {
+          "x": 0.429,
+          "y": 1.035,
+          "z": 1.77,
+          "u_px": 46.83,
+          "v_px": -79.07,
+          "name": "SOCK_CABLE_PA_0",
+          "kind": "cable"
+        },
+        {
+          "x": -1.035,
+          "y": 0.429,
+          "z": 1.77,
+          "u_px": -19.4,
+          "v_px": -92.78,
+          "name": "SOCK_CABLE_PA_1",
+          "kind": "cable"
+        },
+        {
+          "x": 1.58,
+          "y": -0.18,
+          "z": 1.22,
+          "u_px": 44.8,
+          "v_px": -19.65,
+          "name": "SOCK_CABLE_PA_2",
+          "kind": "cable"
+        },
+        {
+          "x": -1.12,
+          "y": -1.56,
+          "z": 1.18,
+          "u_px": -85.76,
+          "v_px": -39.21,
+          "name": "SOCK_CABLE_PA_3",
+          "kind": "cable"
+        }
+      ]
+    },
+    "entity_core_harbinger": {
+      "tile_size": [
+        3,
+        3
+      ],
+      "source_blend": "assets/models/stage4_combat_master.blend",
+      "sockets": [
+        {
+          "x": -1.55,
+          "y": 1.45,
+          "z": 4.75,
+          "u_px": -3.2,
+          "v_px": -234.16,
+          "name": "SOCK_CABLE_0",
+          "kind": "cable"
+        },
+        {
+          "x": 1.88,
+          "y": 1.22,
+          "z": 4.25,
+          "u_px": 99.2,
+          "v_px": -156.01,
+          "name": "SOCK_CABLE_1",
+          "kind": "cable"
+        },
+        {
+          "x": -2.32,
+          "y": -0.38,
+          "z": 3.65,
+          "u_px": -86.4,
+          "v_px": -174.09,
+          "name": "SOCK_CABLE_2",
+          "kind": "cable"
+        },
+        {
+          "x": 1.68,
+          "y": -1.32,
+          "z": 3.2,
+          "u_px": 11.52,
+          "v_px": -77.41,
+          "name": "SOCK_CABLE_3",
+          "kind": "cable"
+        }
+      ]
+    },
+    "sorting_boiler_hub_2x2": {
+      "tile_size": [
+        2,
+        2
+      ],
+      "source_blend": "assets/models/decor_master.blend",
+      "sockets": [
+        {
+          "x": -1.1,
+          "y": 1.1,
+          "z": 2.3,
+          "u_px": 0.0,
+          "v_px": -125.34,
+          "name": "SOCK_CABLE_NW",
+          "kind": "cable"
+        },
+        {
+          "x": 1.1,
+          "y": 1.1,
+          "z": 2.3,
+          "u_px": 70.4,
+          "v_px": -90.14,
+          "name": "SOCK_CABLE_NE",
+          "kind": "cable"
+        },
+        {
+          "x": 1.1,
+          "y": -1.1,
+          "z": 2.3,
+          "u_px": 0.0,
+          "v_px": -54.94,
+          "name": "SOCK_CABLE_SE",
+          "kind": "cable"
+        },
+        {
+          "x": -1.1,
+          "y": -1.1,
+          "z": 2.3,
+          "u_px": -70.4,
+          "v_px": -90.14,
+          "name": "SOCK_CABLE_SW",
+          "kind": "cable"
+        }
+      ]
+    }
+  }
+}

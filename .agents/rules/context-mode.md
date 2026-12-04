@@ -1,8 +1,6 @@
-# context-mode
+# context-mode (опционально)
 
-This project uses context-mode for token-efficient local search and context window optimization.
+`context-mode` может использоваться как вспомогательный полнотекстовый поиск, если доступен в текущей среде агента (`context-mode` отсутствует в стандартном `PATH` PowerShell).
 
-Rules:
-- To search project code and documentation without polluting the context window with raw files, run `context-mode search "<query>"`.
-- To update the local SQLite FTS5 search index after creating or modifying major files, run `context-mode index .`.
-- Combine with graphify: use graphify for structural relationships (AST/call graph) and context-mode for fast full-text keyword search across all indexed sections.
+* **Не является обязательным шагом.** Не вызывай `context-mode search` перед прямым чтением известных файлов и **не запускай `context-mode index .` после правок**.
+* Для точечного поиска по коду используй стандартные инструменты поиска (`Select-String`, `rg`, чтение диапазонов строк).

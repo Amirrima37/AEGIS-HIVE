@@ -1,14 +1,11 @@
 ---
-trigger: always_on
-description: Consult the graphify knowledge graph at graphify-out/ for codebase and architecture questions.
+trigger: manual
+description: Optional helper for graphify-out/ architecture queries when explicitly requested or exploring wide cross-module dependencies.
 ---
 
-## graphify
+## graphify (опционально)
 
-This project has a graphify knowledge graph at graphify-out/.
+В репозитории может присутствовать граф знаний `graphify-out/`.
 
-Rules:
-- For codebase or architecture questions, when `graphify-out/graph.json` exists, first run `graphify query "<question>"` (CLI) or `query_graph` (MCP). Use `graphify path "<A>" "<B>"` / `shortest_path` for relationships and `graphify explain "<concept>"` / `get_node` for focused concepts. These return a scoped subgraph, usually much smaller than `GRAPH_REPORT.md` or raw grep output.
-- If graphify-out/wiki/index.md exists, navigate it instead of reading raw files
-- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context
-- After modifying code files in this session, run `graphify update .` to keep the graph current (AST-only, no API cost)
+* **Не является обязательным шагом.** Не запускай `graphify query` перед обычным чтением известных файлов и **не запускай `graphify update .` автоматически после правок** (тем более `graphify` не добавлен в `PATH` по умолчанию).
+* Используй `graphify-out/GRAPH_REPORT.md` или `graphify` только по явному запросу пользователя или при широком архитектурном аудите, помня, что `graphify-out/` может отставать от незакоммиченных изменений в коде.

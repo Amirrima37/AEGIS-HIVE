@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TechData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/research/tech_data.gd" id="1_tech"]
+
+[resource]
+script = ExtResource("1_tech")
+id = &"xeno_integration"
+title = "Ксеноинтеграция"
+description = "Калибровка систем наведения турелей под резонансную частоту аномальной брони Сущностей."
+branch = "xenoscience"
+cost_ore = 250
+cost_materials = 200
+cost_entity_cores = 6
+ticks_required = 35
+prerequisites = Array[StringName]([&"anomalous_materials"])
+min_stage = 5
+unlocks_building = &""
+effect_description = "Все турели +15% урон по Сущностям"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TechData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/research/tech_data.gd" id="1_tech"]
+
+[resource]
+script = ExtResource("1_tech")
+id = &"deep_drilling"
+title = "Глубокое бурение"
+description = "Термостойкие буровые коронки позволяют пробивать базальтовые пласты Геофронта глубже z = -2."
+branch = "infrastructure"
+cost_ore = 150
+cost_materials = 120
+cost_entity_cores = 0
+ticks_required = 22
+prerequisites = Array[StringName]([&"reinforced_pillars"])
+min_stage = 5
+unlocks_building = &""
+effect_description = "Разблокировка подземных ярусов z <= -3"

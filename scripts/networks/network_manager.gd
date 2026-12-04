@@ -45,6 +45,15 @@ func _ready() -> void:
 			EventBus.layer_created.connect(_on_layer_changed)
 		if EventBus.has_signal("layer_removed"):
 			EventBus.layer_removed.connect(_on_layer_changed)
+		if EventBus.has_signal("combat_power_shift_toggled"):
+			EventBus.combat_power_shift_toggled.connect(func(_a): _on_building_changed(null))
+		if EventBus.has_signal("tech_effect_applied"):
+			EventBus.tech_effect_applied.connect(_on_tech_effect_applied)
+
+func _on_tech_effect_applied(tech_id: StringName) -> void:
+	if tech_id in [&"cable_resonance", &"cascade_network", &"superconductivity", &"resonant_shields"]:
+		_is_dirty = true
+		recalculate_all(true)
 
 func _find_dependencies() -> void:
 	if (building_manager == null or not is_instance_valid(building_manager)) and is_inside_tree():

@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BuildingData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/buildings/building_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/research_center.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"research_center"
+toolbar_category = &"city"
+toolbar_order = 200
+toolbar_tabs = PackedStringArray("science")
+display_name = "Исследовательский центр"
+description = "Научный комплекс для выработки очков исследований (ОИ) и изучения технологий колонии."
+icon = ExtResource("2_sprite")
+sprite = ExtResource("2_sprite")
+tile_size = Vector2i(2, 2)
+cost_ore = 80
+cost_materials = 60
+cost_energy_initial = 0
+energy_production = 0
+energy_consumption = 8
+power_priority = 1
+ore_production = 0
+ore_consumption = 0
+materials_production = 0
+materials_consumption = 0
+population_capacity = 0
+workers_required = 6
+research_points_production = 2
+max_hp = 120
+allowed_layers = "any"
+is_structural = false
+unlocks_layer_above = false
+unlocks_layer_below = false
+required_tech_id = &""
+network_type = "power_consumer"
+is_connector = false
+connection_range = 1
+throughput = 0
+connects_layers = false
+base_offset_y = 0.0
+is_defense = false
+defense_role = ""
+is_solid = false
+visual_cluster_group = &"ind"
+supports_rotation = false
+anchor_sockets_id = &""

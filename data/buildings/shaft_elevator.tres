@@ -6,6 +6,9 @@
 [resource]
 script = ExtResource("1_script")
 id = &"shaft_elevator"
+toolbar_category = &"logistics"
+toolbar_order = 100
+toolbar_tabs = PackedStringArray("vertical")
 display_name = "Грузовой лифт"
 description = "Вертикальная шахта-подъемник, передающая энергию и ресурсы между ярусами улья."
 icon = ExtResource("2_sprite")
@@ -32,3 +35,6 @@ is_connector = true
 connection_range = 1
 throughput = 100
 connects_layers = true
+visual_cluster_group = &"conduit"
+supports_rotation = false
+anchor_sockets_id = &""

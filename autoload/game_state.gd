@@ -2,16 +2,39 @@ extends Node
 
 enum GameMode { STANDARD, UNLIMITED }
 
+const DEFAULT_WORLD_SEED := 1337
+const DEFAULT_NEW_GAME_CONFIG := {
+	"initial_grid_size": 64,
+	"canyon_density": 1.0,
+	"biome": &"canyon",
+	"ore_richness": 1.0,
+	"resource_multiplier": 1.0,
+	"starting_resources": {},
+	"auto_waves_enabled": true,
+	"countdown_seconds": 90.0,
+	"wave_interval": 1.0,
+	"enemy_strength": 1.0,
+	"cataclysm_frequency": 2,
+	"boss_frequency": 2,
+	"available_tech_stage": 5,
+	"unlock_all_tech": false,
+	"show_tutorial": null,
+}
+
 var current_layer: int = 0
 var game_speed: float = 1.0
 var is_paused: bool = false
 var tick_count: int = 0
 var current_game_mode: GameMode = GameMode.STANDARD
+var world_seed: int = DEFAULT_WORLD_SEED
+var new_game_config: Dictionary[String, Variant] = {}
+var has_colony_config := false
 
 # Colonial Directives & Defense Modes (Stage 3 completion)
 var combat_power_shift_active: bool = false
 var aegis_protocol_unlocked: bool = false
 var aegis_protocol_active: bool = false
+var colony_collapsed: bool = false
 
 # Dynamic power priority ranking per category (1 = highest, 4 = lowest)
 var power_category_priorities: Dictionary = {
@@ -22,15 +45,19 @@ var power_category_priorities: Dictionary = {
 }
 
 # Research progression state
+var available_tech_stage: int = 5
 var unlocked_techs: Dictionary = {} # StringName -> bool
 var active_research_id: StringName = &""
 var active_research_progress: int = 0
 
 func _ready() -> void:
+	reset_new_game_config_to_defaults()
 	if EventBus:
 		EventBus.active_layer_changed.connect(_on_active_layer_changed)
 		EventBus.game_speed_changed.connect(_on_game_speed_changed)
 		EventBus.game_paused.connect(_on_game_paused)
+		if EventBus.has_signal("command_center_destroyed"):
+			EventBus.command_center_destroyed.connect(func(): colony_collapsed = true)
 
 func _on_active_layer_changed(z: int) -> void:
 	current_layer = z
@@ -159,6 +186,7 @@ func reset_directives_and_research() -> void:
 	combat_power_shift_active = false
 	aegis_protocol_unlocked = false
 	aegis_protocol_active = false
+	colony_collapsed = false
 	unlocked_techs.clear()
 	active_research_id = &""
 	active_research_progress = 0
@@ -168,3 +196,49 @@ func reset_directives_and_research() -> void:
 		"logistics": 3,
 		"industry": 4
 	}
+
+func get_colony_preset(index: int) -> Dictionary:
+	var rules := DEFAULT_NEW_GAME_CONFIG.duplicate(true)
+	match index:
+		1:
+			rules.merge({
+				"initial_grid_size": 48, "canyon_density": 1.3, "ore_richness": 0.7,
+				"resource_multiplier": 0.5, "countdown_seconds": 60.0, "wave_interval": 0.75,
+				"enemy_strength": 1.6, "cataclysm_frequency": 3, "boss_frequency": 3,
+			}, true)
+		2:
+			rules.merge({
+				"initial_grid_size": 96, "canyon_density": 0.7, "ore_richness": 1.5,
+				"resource_multiplier": 3.0, "auto_waves_enabled": false,
+				"cataclysm_frequency": 0, "boss_frequency": 0, "unlock_all_tech": true,
+			}, true)
+	return rules
+
+func reset_new_game_config_to_defaults() -> void:
+	new_game_config.assign(get_colony_preset(0))
+	has_colony_config = false
+
+func apply_new_game_config(config: Dictionary, seed_value: int = DEFAULT_WORLD_SEED, mode: GameMode = GameMode.STANDARD) -> void:
+	var rules := get_colony_preset(0)
+	for key in rules:
+		if config.has(key):
+			rules[key] = config[key]
+	rules["biome"] = preload("res://scripts/world/biomes.gd").resolve(rules["biome"])
+	new_game_config.assign(rules.duplicate(true))
+	has_colony_config = true
+	world_seed = seed_value
+	reset_for_new_game(true)
+	current_game_mode = mode
+
+func reset_for_new_game(keep_config := false) -> void:
+	if not keep_config:
+		reset_new_game_config_to_defaults()
+		current_game_mode = GameMode.STANDARD
+	current_layer = 0
+	game_speed = 1.0
+	is_paused = false
+	tick_count = 0
+	available_tech_stage = int(new_game_config["available_tech_stage"])
+	reset_directives_and_research()
+	ResourceManager.reset_for_new_game()
+	TerrainGenerator.clear_cache()

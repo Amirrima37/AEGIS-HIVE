@@ -6,6 +6,9 @@
 [resource]
 script = ExtResource("1_script")
 id = &"warehouse"
+toolbar_category = &"logistics"
+toolbar_order = 110
+toolbar_tabs = PackedStringArray("storage")
 display_name = "Склад"
 description = "Логистический узел для накопления и транзита ресурсов внутри транспортной сети."
 icon = ExtResource("2_sprite")
@@ -22,6 +25,7 @@ ore_consumption = 0
 materials_production = 0
 materials_consumption = 0
 population_capacity = 0
+workers_required = 2
 max_hp = 200
 allowed_layers = "any"
 is_structural = false
@@ -32,3 +36,6 @@ is_connector = false
 connection_range = 1
 throughput = 0
 connects_layers = false
+visual_cluster_group = &"ind"
+supports_rotation = false
+anchor_sockets_id = &""

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TechData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/research/tech_data.gd" id="1_tech"]
+
+[resource]
+script = ExtResource("1_tech")
+id = &"cable_resonance"
+title = "Кабельный резонанс"
+description = "Фазовая синхронизация силовых магистралей увеличивает радиус подключения энергокабелей."
+branch = "energy"
+cost_ore = 60
+cost_materials = 40
+cost_entity_cores = 0
+ticks_required = 12
+prerequisites = Array[StringName]([])
+min_stage = 5
+unlocks_building = &""
+effect_description = "+20% дальность кабеля (connection_range +1)"

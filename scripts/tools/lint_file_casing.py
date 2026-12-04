@@ -13,14 +13,20 @@ import os
 import re
 import sys
 
-IGNORED_DIRS = {'.git', '.godot', 'graphify-out', 'builds', 'scratch', 'assets/sprites/buildings_backup'}
-VALID_EXTENSIONS = ('.gd', '.tscn', '.tres', '.png', '.svg', '.wav', '.ogg', '.mp3', '.cfg', '.godot')
+IGNORED_DIRS = {'.git', '.godot', 'graphify-out', 'builds', 'scratch'}
+IGNORED_PATHS = {'assets/sprites/buildings_backup'}
+IGNORED_SOURCE_DIRS = {'addons'}
+VALID_EXTENSIONS = ('.gd', '.tscn', '.tres', '.png', '.svg', '.wav', '.ogg', '.mp3', '.cfg', '.godot', '.gdshader')
+
+def is_ignored_dir(root_dir, parent, name):
+    relative = os.path.relpath(os.path.join(parent, name), root_dir).replace('\\', '/')
+    return name in IGNORED_DIRS or relative in IGNORED_PATHS
 
 def get_all_disk_files(root_dir):
     files_map = {}
     for root, dirs, files in os.walk(root_dir):
         # Filter out ignored directories
-        dirs[:] = [d for d in dirs if d not in IGNORED_DIRS and not any(ign in os.path.join(root, d).replace('\\', '/') for ign in IGNORED_DIRS)]
+        dirs[:] = [d for d in dirs if not is_ignored_dir(root_dir, root, d)]
         for f in files:
             rel = os.path.relpath(os.path.join(root, f), root_dir).replace('\\', '/')
             files_map[rel.lower()] = rel
@@ -28,11 +34,14 @@ def get_all_disk_files(root_dir):
 
 def lint_case_sensitivity(root_dir):
     disk_files = get_all_disk_files(root_dir)
-    res_pattern = re.compile(r'res://([a-zA-Z0-9_\-/\.]+)')
+    res_pattern = re.compile(r'res://([\w./-]+)')
     errors = []
 
     for root, dirs, files in os.walk(root_dir):
-        dirs[:] = [d for d in dirs if d not in IGNORED_DIRS and not any(ign in os.path.join(root, d).replace('\\', '/') for ign in IGNORED_DIRS)]
+        dirs[:] = [
+            d for d in dirs
+            if d not in IGNORED_SOURCE_DIRS and not is_ignored_dir(root_dir, root, d)
+        ]
         for f in files:
             if f.endswith(('.gd', '.tscn', '.tres', '.godot')):
                 full_path = os.path.join(root, f)

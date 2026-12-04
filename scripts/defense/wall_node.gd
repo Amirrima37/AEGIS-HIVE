@@ -27,10 +27,13 @@ func take_damage(amount: int) -> void:
 
 func _on_destroyed() -> void:
 	is_solid = false
+	var sz := data.tile_size if data else Vector2i(1, 1)
 	if is_inside_tree():
 		var bm = get_tree().root.find_child("BuildingManager", true, false)
 		if bm and bm.occupancy:
-			bm.occupancy.set_blocked(z_level, grid_position, false)
+			for dx in range(sz.x):
+				for dy in range(sz.y):
+					bm.occupancy.set_blocked(z_level, grid_position + Vector2i(dx, dy), false)
 	wall_destroyed.emit(self)
 	if EventBus and EventBus.has_signal("wall_destroyed"):
 		EventBus.wall_destroyed.emit(self)

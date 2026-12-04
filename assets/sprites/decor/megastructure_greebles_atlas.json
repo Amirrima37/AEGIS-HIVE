@@ -1,0 +1,495 @@
+{
+  "atlas_file": "megastructure_greebles_atlas.png",
+  "atlas_size": [
+    256,
+    256
+  ],
+  "cell_size": [
+    64,
+    64
+  ],
+  "cols": 4,
+  "rows": 4,
+  "slots": {
+    "0": {
+      "id": "greeble_hvac_single",
+      "name": "HVAC_SINGLE",
+      "group": "Col_FacadeGreebles",
+      "source_asset": "greeble_hvac_single",
+      "region_rect_256": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "sprite_rect_256": [
+        5,
+        3,
+        53,
+        58
+      ],
+      "region_rect_1024": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "sprite_rect_1024": [
+        20,
+        10,
+        215,
+        236
+      ]
+    },
+    "1": {
+      "id": "greeble_hvac_heavy",
+      "name": "HVAC_DOUBLE",
+      "group": "Col_FacadeGreebles",
+      "source_asset": "greeble_hvac_heavy",
+      "region_rect_256": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "sprite_rect_256": [
+        67,
+        4,
+        58,
+        55
+      ],
+      "region_rect_1024": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "sprite_rect_1024": [
+        266,
+        15,
+        236,
+        226
+      ]
+    },
+    "2": {
+      "id": "greeble_balcony_narrow",
+      "name": "BALCONY_SERVICE",
+      "group": "Col_FacadeGreebles",
+      "source_asset": "greeble_balcony_narrow",
+      "region_rect_256": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "sprite_rect_256": [
+        134,
+        3,
+        52,
+        58
+      ],
+      "region_rect_1024": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "sprite_rect_1024": [
+        533,
+        10,
+        213,
+        236
+      ]
+    },
+    "3": {
+      "id": "greeble_balcony_wide",
+      "name": "BALCONY_WIDE",
+      "group": "Col_FacadeGreebles",
+      "source_asset": "greeble_balcony_wide",
+      "region_rect_256": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "sprite_rect_256": [
+        195,
+        4,
+        58,
+        56
+      ],
+      "region_rect_1024": [
+        768,
+        0,
+        256,
+        256
+      ],
+      "sprite_rect_1024": [
+        778,
+        13,
+        236,
+        230
+      ]
+    },
+    "4": {
+      "id": "greeble_conduit_vertical",
+      "name": "CONDUIT_VERTICAL",
+      "group": "Col_FacadeGreebles",
+      "source_asset": "greeble_cable_junction_wall",
+      "region_rect_256": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "sprite_rect_256": [
+        3,
+        71,
+        58,
+        50
+      ],
+      "region_rect_1024": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "sprite_rect_1024": [
+        10,
+        280,
+        236,
+        207
+      ]
+    },
+    "5": {
+      "id": "greeble_ladder_caged",
+      "name": "LADDER_SAFETY",
+      "group": "Col_FacadeGreebles",
+      "source_asset": "greeble_ladder_caged",
+      "region_rect_256": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "sprite_rect_256": [
+        84,
+        67,
+        24,
+        58
+      ],
+      "region_rect_1024": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "sprite_rect_1024": [
+        334,
+        266,
+        99,
+        236
+      ]
+    },
+    "6": {
+      "id": "greeble_hazard_sign",
+      "name": "HAZARD_SIGN",
+      "group": "Col_FacadeGreebles",
+      "source_asset": "greeble_hvac_heavy",
+      "region_rect_256": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "sprite_rect_256": [
+        131,
+        68,
+        58,
+        55
+      ],
+      "region_rect_1024": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "sprite_rect_1024": [
+        522,
+        271,
+        236,
+        226
+      ]
+    },
+    "7": {
+      "id": "greeble_cable_junction_wall",
+      "name": "WALL_CABLE_ANCHOR",
+      "group": "Col_Anchors",
+      "source_asset": "greeble_cable_junction_wall",
+      "region_rect_256": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "sprite_rect_256": [
+        195,
+        71,
+        58,
+        50
+      ],
+      "region_rect_1024": [
+        768,
+        256,
+        256,
+        256
+      ],
+      "sprite_rect_1024": [
+        778,
+        280,
+        236,
+        207
+      ]
+    },
+    "8": {
+      "id": "greeble_roof_vent_mushroom",
+      "name": "ROOF_VENT_MUSHROOM",
+      "group": "Col_RoofGreebles",
+      "source_asset": "greeble_roof_vent_mushroom",
+      "region_rect_256": [
+        0,
+        128,
+        64,
+        64
+      ],
+      "sprite_rect_256": [
+        8,
+        131,
+        47,
+        58
+      ],
+      "region_rect_1024": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "sprite_rect_1024": [
+        32,
+        522,
+        191,
+        236
+      ]
+    },
+    "9": {
+      "id": "greeble_roof_tank_cylindrical",
+      "name": "ROOF_TANK",
+      "group": "Col_RoofGreebles",
+      "source_asset": "greeble_roof_tank_cylindrical",
+      "region_rect_256": [
+        64,
+        128,
+        64,
+        64
+      ],
+      "sprite_rect_256": [
+        67,
+        133,
+        58,
+        53
+      ],
+      "region_rect_1024": [
+        256,
+        512,
+        256,
+        256
+      ],
+      "sprite_rect_1024": [
+        266,
+        530,
+        236,
+        219
+      ]
+    },
+    "10": {
+      "id": "greeble_roof_comm_dish",
+      "name": "ROOF_COMM_DISH",
+      "group": "Col_RoofGreebles",
+      "source_asset": "greeble_roof_comm_dish",
+      "region_rect_256": [
+        128,
+        128,
+        64,
+        64
+      ],
+      "sprite_rect_256": [
+        140,
+        131,
+        40,
+        57
+      ],
+      "region_rect_1024": [
+        512,
+        512,
+        256,
+        256
+      ],
+      "sprite_rect_1024": [
+        558,
+        522,
+        164,
+        236
+      ]
+    },
+    "11": {
+      "id": "greeble_roof_beacon",
+      "name": "ROOF_WARNING_BEACON",
+      "group": "Col_RoofGreebles",
+      "source_asset": "greeble_roof_beacon",
+      "region_rect_256": [
+        192,
+        128,
+        64,
+        64
+      ],
+      "sprite_rect_256": [
+        212,
+        131,
+        23,
+        58
+      ],
+      "region_rect_1024": [
+        768,
+        512,
+        256,
+        256
+      ],
+      "sprite_rect_1024": [
+        849,
+        522,
+        94,
+        236
+      ]
+    },
+    "12": {
+      "id": "greeble_pipe_bracket",
+      "name": "PIPE_BRACKET",
+      "group": "Col_Anchors",
+      "source_asset": "greeble_pipe_bracket",
+      "region_rect_256": [
+        0,
+        192,
+        64,
+        64
+      ],
+      "sprite_rect_256": [
+        3,
+        198,
+        58,
+        52
+      ],
+      "region_rect_1024": [
+        0,
+        768,
+        256,
+        256
+      ],
+      "sprite_rect_1024": [
+        10,
+        788,
+        236,
+        215
+      ]
+    },
+    "13": {
+      "id": "greeble_transformer_box",
+      "name": "TRANSFORMER_BOX",
+      "group": "Col_RoofGreebles",
+      "source_asset": "greeble_hvac_single",
+      "region_rect_256": [
+        64,
+        192,
+        64,
+        64
+      ],
+      "sprite_rect_256": [
+        69,
+        195,
+        53,
+        58
+      ],
+      "region_rect_1024": [
+        256,
+        768,
+        256,
+        256
+      ],
+      "sprite_rect_1024": [
+        276,
+        778,
+        215,
+        236
+      ]
+    },
+    "14": {
+      "id": "greeble_steam_exhaust",
+      "name": "STEAM_EXHAUST",
+      "group": "Col_FacadeGreebles",
+      "source_asset": "greeble_roof_vent_mushroom",
+      "region_rect_256": [
+        128,
+        192,
+        64,
+        64
+      ],
+      "sprite_rect_256": [
+        136,
+        195,
+        47,
+        58
+      ],
+      "region_rect_1024": [
+        512,
+        768,
+        256,
+        256
+      ],
+      "sprite_rect_1024": [
+        544,
+        778,
+        191,
+        236
+      ]
+    },
+    "15": {
+      "id": "greeble_structural_spur",
+      "name": "STRUCTURAL_SPUR",
+      "group": "Col_FacadeGreebles",
+      "source_asset": "greeble_pipe_bracket",
+      "region_rect_256": [
+        192,
+        192,
+        64,
+        64
+      ],
+      "sprite_rect_256": [
+        195,
+        198,
+        58,
+        52
+      ],
+      "region_rect_1024": [
+        768,
+        768,
+        256,
+        256
+      ],
+      "sprite_rect_1024": [
+        778,
+        788,
+        236,
+        215
+      ]
+    }
+  }
+}

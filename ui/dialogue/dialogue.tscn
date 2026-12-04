@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/dialogue/dialogue_view.gd" id="1_dialogue"]
+
+[node name="Dialogue" type="CanvasLayer"]
+layer = 90
+
+[node name="DialogueView" type="Control" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dialogue")
+
+[node name="Scrim" type="ColorRect" parent="DialogueView"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.022, 0.035, 0.055, 0.43)
+
+[node name="Bottom" type="VBoxContainer" parent="DialogueView"]
+anchor_left = 0.07
+anchor_top = 0.38
+anchor_right = 0.93
+anchor_bottom = 1.0
+offset_bottom = -27.0
+grow_vertical = 0
+mouse_filter = 2
+alignment = 2
+
+[node name="DialoguePanel" type="PanelContainer" parent="DialogueView/Bottom"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="DialogueView/Bottom/DialoguePanel"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="PortraitFrame" type="PanelContainer" parent="DialogueView/Bottom/DialoguePanel/Columns"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="DialogueView/Bottom/DialoguePanel/Columns/PortraitFrame"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Content" type="VBoxContainer" parent="DialogueView/Bottom/DialoguePanel/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Identity" type="VBoxContainer" parent="DialogueView/Bottom/DialoguePanel/Columns/Content"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="SpeakerRole" type="Label" parent="DialogueView/Bottom/DialoguePanel/Columns/Content/Identity"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.62, 0.07, 1)
+theme_override_font_sizes/font_size = 16
+uppercase = true
+autowrap_mode = 3
+
+[node name="SpeakerName" type="Label" parent="DialogueView/Bottom/DialoguePanel/Columns/Content/Identity"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 32
+autowrap_mode = 3
+
+[node name="Rule" type="HSeparator" parent="DialogueView/Bottom/DialoguePanel/Columns/Content"]
+layout_mode = 2
+
+[node name="LineText" type="RichTextLabel" parent="DialogueView/Bottom/DialoguePanel/Columns/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 132)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.88, 0.92, 0.97, 1)
+theme_override_constants/line_separation = 4
+theme_override_font_sizes/normal_font_size = 26
+visible_characters_behavior = 1
+
+[node name="Choices" type="VBoxContainer" parent="DialogueView/Bottom/DialoguePanel/Columns/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Advance" type="Button" parent="DialogueView/Bottom/DialoguePanel/Columns/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8

@@ -76,23 +76,32 @@ func process_factories() -> int:
 	if bm == null:
 		return 0
 	var produced_total = 0
+	var is_unl := GameState != null and GameState.has_method("is_unlimited_mode") and GameState.is_unlimited_mode()
 	var all_buildings = bm.get_all_buildings()
 	for b in all_buildings:
 		if not is_instance_valid(b) or b.data == null or b.current_hp <= 0:
 			continue
-		if not b.is_operational or not b.connected_to_power or not b.connected_to_supply:
-			continue
 		if b.data.id == &"munitions_factory" or b.data.defense_role == "munitions":
+			var combat_locked := GameState != null and GameState.has_method("is_blocked_by_combat_mode") and GameState.is_blocked_by_combat_mode(b.data)
+			if combat_locked or not b.is_operational or not b.connected_to_power or not b.connected_to_supply:
+				b.has_input_shortage = false
+				continue
 			var eff = b.get_efficiency() if b.has_method("get_efficiency") else 1.0
 			if eff <= 0.0:
+				b.has_input_shortage = false
 				continue
 			var ore_cost = b.data.ore_consumption
 			var mat_cost = b.data.materials_consumption
-			if ResourceManager.can_afford({"ore": ore_cost, "materials": mat_cost}):
+			if is_unl or ResourceManager.can_afford({"ore": ore_cost, "materials": mat_cost}):
+				b.has_input_shortage = false
 				ResourceManager.spend({"ore": ore_cost, "materials": mat_cost})
 				var base_prod = b.data.ammo_production if b.data.ammo_production > 0 else 30
 				var prod = int(floor(float(base_prod) * eff))
 				if prod > 0:
 					produce(prod)
 					produced_total += prod
+			else:
+				b.has_input_shortage = true
+				if b.has_method("refresh_status_badges"):
+					b.refresh_status_badges()
 	return produced_total

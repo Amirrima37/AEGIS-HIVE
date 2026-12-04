@@ -6,6 +6,9 @@
 [resource]
 script = ExtResource("1_script")
 id = &"command_center"
+toolbar_category = &"city"
+toolbar_order = 10
+toolbar_tabs = PackedStringArray("admin")
 display_name = "Командный центр"
 description = "Главный узел управления Aegis-Hive. Источник начальной энергии и персонала."
 icon = ExtResource("2_sprite")
@@ -32,3 +35,6 @@ is_connector = false
 connection_range = 1
 throughput = 0
 connects_layers = false
+visual_cluster_group = &""
+supports_rotation = false
+anchor_sockets_id = &""

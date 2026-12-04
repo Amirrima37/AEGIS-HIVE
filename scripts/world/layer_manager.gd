@@ -2,6 +2,10 @@ class_name LayerManager
 extends Node2D
 
 const LayerData = preload("res://scripts/world/layer_data.gd")
+const TerrainGenerator = preload("res://scripts/world/terrain_generator.gd")
+const TerrainShader = preload("res://shaders/terrain_texture.gdshader")
+const CanyonRelief = preload("res://scripts/world/canyon_relief.gd")
+const Biomes = preload("res://scripts/world/biomes.gd")
 
 @export var initial_grid_size: int = 64
 @export var default_layer: int = 0
@@ -9,15 +13,16 @@ const LayerData = preload("res://scripts/world/layer_data.gd")
 var layers: Dictionary = {} # int -> LayerData
 var active_layer_z: int = 0
 var shared_tileset: TileSet
+var canyon_heights: Dictionary = {}
+var biome: StringName = Biomes.CANYON
+var _canyon_relief: CanyonRelief
 var _compromised_layers: Array[int] = []
 var _is_applying_cascade: bool = false
 
-# Source IDs in TileSet
-const SOURCE_SURFACE: int = 0
-const SOURCE_STRUCTURE: int = 1
-const SOURCE_UNDERGROUND: int = 2
-
 func _ready() -> void:
+	biome = Biomes.resolve(GameState.new_game_config.get("biome"))
+	if GameState.has_colony_config:
+		initial_grid_size = int(GameState.new_game_config["initial_grid_size"])
 	_init_shared_tileset()
 	
 	# Connect to EventBus signals
@@ -36,9 +41,21 @@ func _ready() -> void:
 		EventBus.building_damaged.connect(_on_building_damaged_structural)
 	if EventBus.has_signal("layer_removed"):
 		EventBus.layer_removed.connect(_on_layer_removed_structural)
+	if EventBus.has_signal("game_mode_changed"):
+		EventBus.game_mode_changed.connect(func(_m): validate_structural_integrity())
 	
 	# Create initial surface layer (z=0)
 	create_layer(0)
+	var surface: LayerData = layers[0]
+	canyon_heights = TerrainGenerator.build_canyon_heights(surface.terrain_components, initial_grid_size)
+	_canyon_relief = CanyonRelief.new()
+	_canyon_relief.name = "CanyonRelief"
+	add_child(_canyon_relief)
+	var floor_materials := {}
+	for elevation in range(TerrainGenerator.CANYON_BOTTOM, 0):
+		floor_materials[elevation] = make_terrain_material(elevation, GameState.world_seed, biome)
+	_canyon_relief.build(canyon_heights, surface.tile_map_layer, floor_materials,
+		GameState.world_seed, float(GameState.new_game_config["ore_richness"]), biome)
 	set_active_layer(0)
 
 func _init_shared_tileset() -> void:
@@ -47,22 +64,40 @@ func _init_shared_tileset() -> void:
 	shared_tileset.tile_layout = TileSet.TILE_LAYOUT_DIAMOND_DOWN
 	shared_tileset.tile_size = Vector2i(128, 64)
 	
-	_add_texture_source(SOURCE_SURFACE, "res://assets/tiles/surface_tile.png")
-	_add_texture_source(SOURCE_STRUCTURE, "res://assets/tiles/structure_tile.png")
-	_add_texture_source(SOURCE_UNDERGROUND, "res://assets/tiles/underground_tile.png")
+	_add_texture_source(TerrainGenerator.SOURCE_SURFACE, _terrain_mask(Color.RED))
+	_add_texture_source(TerrainGenerator.SOURCE_UNDERGROUND, _terrain_mask(Color.LIME))
+	_add_texture_source(TerrainGenerator.SOURCE_ORE_IRON, _terrain_mask(Color.BLUE))
+	_add_texture_source(TerrainGenerator.SOURCE_ORE_CRYSTAL, _terrain_mask(Color.YELLOW))
+	_add_texture_source(TerrainGenerator.SOURCE_WATER, _terrain_mask(Color.MAGENTA))
+	_add_texture_source(TerrainGenerator.SOURCE_STRUCTURE, preload("res://assets/tiles/structure_tile.png"))
 
-func _add_texture_source(source_id: int, path: String) -> void:
-	if not ResourceLoader.exists(path):
-		push_warning("Tile texture not found: " + path)
-		return
-	var tex = load(path) as Texture2D
-	if not tex:
-		return
+func _terrain_mask(color: Color) -> ImageTexture:
+	# Diamond mask with a material tag. The ground shader supplies continuous detail.
+	var mask := Image.create_empty(128, 64, false, Image.FORMAT_RGBA8)
+	mask.fill(Color(color, 0.0))
+	for y in range(64):
+		var half_width := 2 * mini(y + 1, 64 - y)
+		for x in range(64 - half_width, 64 + half_width):
+			mask.set_pixel(x, y, color)
+	return ImageTexture.create_from_image(mask)
+
+func _add_texture_source(source_id: int, texture: Texture2D) -> void:
 	var atlas = TileSetAtlasSource.new()
-	atlas.texture = tex
+	atlas.texture = texture
 	atlas.texture_region_size = Vector2i(128, 64)
 	atlas.create_tile(Vector2i(0, 0))
 	shared_tileset.add_source(atlas, source_id)
+
+static func make_terrain_material(z: int, world_seed: int, biome_id: StringName = Biomes.CANYON) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = TerrainShader
+	material.set_shader_parameter("layer_elevation", float(z))
+	var profile: Array = Biomes.PROFILES[biome_id]
+	material.set_shader_parameter("biome_style", Biomes.PROFILES.keys().find(biome_id))
+	material.set_shader_parameter("dark_ground", Vector3(profile[2].r, profile[2].g, profile[2].b))
+	material.set_shader_parameter("light_ground", Vector3(profile[3].r, profile[3].g, profile[3].b))
+	material.set_shader_parameter("terrain_offset", Vector2(float(posmod(world_seed, 4093)), float(posmod(world_seed, 2053))))
+	return material
 
 func create_layer(z: int) -> LayerData:
 	if layers.has(z):
@@ -71,10 +106,14 @@ func create_layer(z: int) -> LayerData:
 	var tml = TileMapLayer.new()
 	tml.name = "Layer_%d" % z
 	tml.tile_set = shared_tileset
+	tml.material = make_terrain_material(z, GameState.world_seed, biome)
+	tml.position = TerrainGenerator.elevation_offset(z)
 	tml.y_sort_enabled = true
 	# z_index ensures proper isometric layering order
 	tml.z_index = z * 10
 	add_child(tml)
+	if is_instance_valid(_canyon_relief):
+		move_child(_canyon_relief, -1)
 	
 	# Dedicated container for buildings so they are drawn above floor tiles and y-sorted among each other
 	var b_container = Node2D.new()
@@ -82,6 +121,20 @@ func create_layer(z: int) -> LayerData:
 	b_container.y_sort_enabled = true
 	b_container.z_index = 1
 	tml.add_child(b_container)
+
+	# Страта FloorDecor (процедурные напольные элементы §6.2)
+	var floor_decor := Node2D.new()
+	floor_decor.name = "FloorDecor"
+	floor_decor.z_index = 0
+	floor_decor.y_sort_enabled = false
+	tml.add_child(floor_decor)
+
+	# Страта AerialDecor (воздушные пролёты, кабели, мостики §6.2)
+	var aerial_decor := Node2D.new()
+	aerial_decor.name = "AerialDecor"
+	aerial_decor.z_index = 3
+	aerial_decor.y_sort_enabled = false
+	tml.add_child(aerial_decor)
 	
 	var data = LayerData.new(z, tml)
 	layers[z] = data
@@ -93,24 +146,13 @@ func create_layer(z: int) -> LayerData:
 	return data
 
 func _generate_initial_tiles(layer_data: LayerData) -> void:
-	var tml = layer_data.tile_map_layer
-	var half = initial_grid_size / 2
-	var source_id = SOURCE_SURFACE
-	
-	if layer_data.z_level > 0:
-		source_id = SOURCE_STRUCTURE
-		# Platform starts as a central hub (smaller pad)
-		half = max(4, initial_grid_size / 3)
-	elif layer_data.z_level < 0:
-		source_id = SOURCE_UNDERGROUND
-		# Underground starts as an excavated chamber
-		half = max(5, initial_grid_size / 3)
-	
-	for x in range(-half, half):
-		for y in range(-half, half):
-			# Diamond shaped island bounds
-			if abs(x) + abs(y) <= half * 1.4:
-				tml.set_cell(Vector2i(x, y), source_id, Vector2i(0, 0))
+	var seed_val: int = GameState.world_seed if GameState else 1337
+	var rules := GameState.new_game_config
+	TerrainGenerator.apply_to_tilemap(
+		layer_data.tile_map_layer, layer_data.z_level, initial_grid_size, seed_val,
+		float(rules["canyon_density"]), float(rules["ore_richness"]), canyon_heights, biome
+	)
+	layer_data.index_terrain()
 
 func set_active_layer(z: int) -> void:
 	if not layers.has(z):
@@ -122,6 +164,8 @@ func set_active_layer(z: int) -> void:
 	_update_layers_visibility()
 
 func _update_layers_visibility() -> void:
+	if is_instance_valid(_canyon_relief):
+		_canyon_relief.set_active_elevation(active_layer_z)
 	for z_key in layers.keys():
 		var data: LayerData = layers[z_key]
 		var tml: TileMapLayer = data.tile_map_layer
@@ -184,6 +228,14 @@ func _on_request_create_layer_below() -> void:
 	var z_target = (keys.min() if not keys.is_empty() else 0) - 1
 	var is_unl = GameState and GameState.has_method("is_unlimited_mode") and GameState.is_unlimited_mode()
 	if not is_unl:
+		if z_target <= -3:
+			var has_deep_drill_tech := GameState != null and GameState.is_tech_unlocked(&"deep_drilling")
+			if not has_deep_drill_tech:
+				var deep_msg := "Требуется технология «Глубокое бурение» для ярусов z <= -3"
+				push_warning("Cannot create layer %d: Requires deep_drilling tech" % z_target)
+				if EventBus and EventBus.has_signal("layer_creation_failed"):
+					EventBus.layer_creation_failed.emit(z_target, deep_msg)
+				return
 		var bm = _get_building_manager()
 		if bm and bm.has_method("has_excavation_rig"):
 			if not bm.has_excavation_rig(z_target):
@@ -206,6 +258,9 @@ func get_existing_z_levels() -> Array:
 	var keys = layers.keys()
 	keys.sort()
 	return keys
+
+func get_layer_data(z: int) -> LayerData:
+	return layers.get(z, null)
 
 func remove_layer(z: int) -> void:
 	if z == 0 or not layers.has(z):
@@ -243,12 +298,16 @@ func get_compromised_layers() -> Array[int]:
 
 func validate_structural_integrity() -> Array[int]:
 	var compromised: Array[int] = []
+	var bm = _get_building_manager()
 	var is_unl = GameState and GameState.has_method("is_unlimited_mode") and GameState.is_unlimited_mode()
 	if is_unl:
+		if bm and bm.has_method("get_all_buildings"):
+			for b in bm.get_all_buildings():
+				if is_instance_valid(b) and "is_structurally_unsupported" in b:
+					b.is_structurally_unsupported = false
 		_compromised_layers.clear()
 		return compromised
 		
-	var bm = _get_building_manager()
 	if bm == null:
 		return compromised
 	
@@ -258,9 +317,19 @@ func validate_structural_integrity() -> Array[int]:
 		if z > 0:
 			var parent_ok = bool(is_upper_supported.get(z - 1, false))
 			var pillar_ok = bm.has_structural_support(z)
-			var supported = parent_ok and pillar_ok
-			is_upper_supported[z] = supported
-			if not supported:
+			var any_unsupported_building := false
+			if bm.has_method("get_buildings_on_layer") and bm.has_method("is_building_supported"):
+				for b in bm.get_buildings_on_layer(z):
+					if not is_instance_valid(b) or b.current_hp <= 0:
+						continue
+					var b_supported: bool = parent_ok and bm.is_building_supported(b)
+					if "is_structurally_unsupported" in b:
+						b.is_structurally_unsupported = not b_supported
+					if not b_supported:
+						any_unsupported_building = true
+			var layer_ok = parent_ok and pillar_ok
+			is_upper_supported[z] = layer_ok
+			if not layer_ok or any_unsupported_building:
 				compromised.append(z)
 				if not _compromised_layers.has(z):
 					if EventBus and EventBus.has_signal("layer_integrity_compromised"):
@@ -292,6 +361,8 @@ func _apply_structural_cascade_damage(target_layers: Array[int], hp_ratio: float
 		for b in bm.get_buildings_on_layer(z):
 			if not is_instance_valid(b) or b.data == null or b.current_hp <= 0:
 				continue
+			if bm.has_method("is_building_supported") and bm.is_building_supported(b):
+				continue
 			var dmg = max(1, int(ceil(float(b.data.max_hp) * hp_ratio)))
 			b.take_damage(dmg)
 			total_dmg += dmg
@@ -310,11 +381,11 @@ func apply_tick_structural_decay() -> void:
 		_apply_structural_cascade_damage(upper_compromised, 0.10)
 
 func _on_building_placed_structural(b: Node2D) -> void:
-	if b and "data" in b and b.data and b.data.is_structural:
+	if b and (("data" in b and b.data and b.data.is_structural) or ("z_level" in b and b.z_level > 0)):
 		validate_structural_integrity()
 
 func _on_building_changed_structural(b: Node2D) -> void:
-	if b and "data" in b and b.data and b.data.is_structural:
+	if b and (("data" in b and b.data and b.data.is_structural) or ("z_level" in b and b.z_level > 0)):
 		var compromised = validate_structural_integrity()
 		if not _is_applying_cascade:
 			var upper: Array[int] = []

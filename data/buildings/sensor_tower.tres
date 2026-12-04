@@ -6,6 +6,9 @@
 [resource]
 script = ExtResource("1_script")
 id = &"sensor_tower"
+toolbar_category = &"defense"
+toolbar_order = 170
+toolbar_tabs = PackedStringArray("support")
 display_name = "Сенсорная вышка"
 description = "Радар раннего обнаружения угроз. Расширяет дальность захвата целей турелей на 20% в радиусе 15 тайлов."
 icon = ExtResource("2_sprite")
@@ -22,6 +25,7 @@ ore_consumption = 0
 materials_production = 0
 materials_consumption = 0
 population_capacity = 0
+workers_required = 2
 max_hp = 200
 allowed_layers = "any"
 is_structural = false
@@ -45,3 +49,6 @@ sensor_radius = 15.0
 repair_range = 8.0
 repair_rate = 0.0
 ammo_production = 0
+visual_cluster_group = &""
+supports_rotation = false
+anchor_sockets_id = &""

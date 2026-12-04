@@ -117,3 +117,29 @@ static func are_buildings_adjacent(a: Building, b: Building) -> bool:
 		dy = a_min.y - b_max.y
 		
 	return (dx + dy) <= 1
+
+static func are_buildings_adjacent_diagonal(a: Building, b: Building) -> bool:
+	if not is_instance_valid(a) or not is_instance_valid(b):
+		return false
+	if a.z_level != b.z_level:
+		return false
+	var a_size = a.data.tile_size if a.data else Vector2i(1, 1)
+	var b_size = b.data.tile_size if b.data else Vector2i(1, 1)
+	var a_min = a.grid_position
+	var a_max = a.grid_position + a_size - Vector2i(1, 1)
+	var b_min = b.grid_position
+	var b_max = b.grid_position + b_size - Vector2i(1, 1)
+	
+	var dx = 0
+	if a_max.x < b_min.x:
+		dx = b_min.x - a_max.x
+	elif b_max.x < a_min.x:
+		dx = a_min.x - b_max.x
+		
+	var dy = 0
+	if a_max.y < b_min.y:
+		dy = b_min.y - a_max.y
+	elif b_max.y < a_min.y:
+		dy = a_min.y - b_max.y
+		
+	return dx <= 1 and dy <= 1

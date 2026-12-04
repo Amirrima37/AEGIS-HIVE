@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemy_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/fauna_burrower.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"fauna_burrower"
+display_name = "Бурильщик недр"
+enemy_role = "burrower"
+sprite = ExtResource("2_sprite")
+tile_size = Vector2i(1, 1)
+max_hp = 260
+anomaly_shield_hp = 0
+move_speed = 1.8
+attack_damage = 38
+attack_interval = 1.1
+target_priority = "underground_core"
+spawns_underground = true
+core_drop = 0
+base_offset_y = -18.0

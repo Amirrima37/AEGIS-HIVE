@@ -3,12 +3,29 @@
 [ext_resource type="Script" path="res://scripts/camera/isometric_camera.gd" id="1_cam"]
 [ext_resource type="PackedScene" path="res://scenes/world/world.tscn" id="2_world"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="4_pchost"]
+[ext_resource type="Script" path="res://scripts/story/story_director.gd" id="5_story"]
+[ext_resource type="Script" path="res://scripts/story/story_event.gd" id="6_event"]
+[ext_resource type="Resource" path="res://data/story/demo_signal.tres" id="7_demo"]
+[ext_resource type="Resource" path="res://data/story/demo_signal_followup.tres" id="8_followup"]
+[ext_resource type="PackedScene" path="res://ui/dialogue/dialogue.tscn" id="9_dialogue"]
 
 [node name="Main" type="Node2D"]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 script = ExtResource("1_cam")
 
+[node name="PhantomCameraHost" type="Node" parent="Camera2D"]
+script = ExtResource("4_pchost")
+
 [node name="World" parent="." instance=ExtResource("2_world")]
 
 [node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="StoryDirector" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("5_story")
+events = Array[ExtResource("6_event")]([ExtResource("7_demo"), ExtResource("8_followup")])
+demo_event = &"demo_signal"
+
+[node name="Dialogue" parent="StoryDirector" instance=ExtResource("9_dialogue")]

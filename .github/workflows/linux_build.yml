@@ -105,6 +105,18 @@ jobs:
           cp README.md LICENSE builds/linux/
           chmod +x builds/linux/aegis-hive.sh
 
+      - name: Smoke-test Exported Linux Game
+        run: |
+          cd builds/linux
+          ./aegis-hive.x86_64 --headless --quit-after 60 --log-file "$RUNNER_TEMP/aegis-hive-linux.log" > "$RUNNER_TEMP/aegis-hive-linux-console.log" 2>&1 || {
+            cat "$RUNNER_TEMP/aegis-hive-linux-console.log"
+            exit 1
+          }
+          test -s "$RUNNER_TEMP/aegis-hive-linux.log"
+          if grep -E '^(SCRIPT ERROR|ERROR):' "$RUNNER_TEMP/aegis-hive-linux.log" "$RUNNER_TEMP/aegis-hive-linux-console.log"; then
+            exit 1
+          fi
+
       - name: Package Standalone Linux Tarball
         run: |
           tar -czvf aegis-hive-linux-x86_64.tar.gz -C builds/linux .

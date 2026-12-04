@@ -2,6 +2,9 @@ class_name BuildingData
 extends Resource
 
 @export var id: StringName
+@export var toolbar_category: StringName
+@export var toolbar_tabs: PackedStringArray
+@export var toolbar_order: int
 @export var display_name: String = ""
 @export var description: String = ""
 @export var icon: Texture2D
@@ -26,6 +29,8 @@ extends Resource
 @export var materials_production: int = 0
 @export var materials_consumption: int = 0
 @export var population_capacity: int = 0
+@export var workers_required: int = 0
+@export var research_points_production: int = 0
 
 @export_group("Прочность")
 @export var max_hp: int = 100
@@ -35,6 +40,7 @@ extends Resource
 @export var is_structural: bool = false
 @export var unlocks_layer_above: bool = false
 @export var unlocks_layer_below: bool = false
+@export var required_tech_id: StringName = &""
 
 @export_group("Сетевые свойства")
 @export var network_type: String = "none" # "power_source", "power_consumer", "power_cable",
@@ -62,3 +68,44 @@ extends Resource
 @export var repair_range: float = 8.0
 @export var repair_rate: float = 0.0
 @export var ammo_production: int = 0
+
+# --- Procedural Megacity Metadata (§6.2) ---
+@export_group("Visual Clustering")
+@export var visual_cluster_group: StringName = &""
+@export var supports_rotation: bool = false
+@export var anchor_sockets_id: StringName = &""
+
+func get_orientation_sprite(step: int) -> Texture2D:
+	if sprite == null or not supports_rotation or step == 0:
+		return sprite
+	var base_path := sprite.resource_path.get_basename()
+	var rotated_path := "%s_rot%d.png" % [base_path, step]
+	if ResourceLoader.exists(rotated_path, "Texture2D"):
+		return load(rotated_path) as Texture2D
+	if step % 2 != 0:
+		var legacy_path := base_path + "_rot.png"
+		if ResourceLoader.exists(legacy_path, "Texture2D"):
+			return load(legacy_path) as Texture2D
+	return sprite
+
+static func set_sprite_art(node: Sprite2D, art: Texture2D) -> bool:
+	if node.texture == art:
+		return false
+	var display_art := art
+	var display_scale := Vector2.ONE
+	if art and art.resource_path.begins_with("res://assets/sprites/buildings/"):
+		var hd_path := "res://assets/sprites/buildings_hd/" + art.resource_path.get_file()
+		if node.texture and node.texture.resource_path == hd_path:
+			return false
+		if ResourceLoader.exists(hd_path, "Texture2D"):
+			var hd := load(hd_path) as Texture2D
+			if hd and hd.get_size() == art.get_size() * 2:
+				display_art = hd
+				display_scale = Vector2(0.5, 0.5)
+	node.scale = display_scale
+	node.texture = display_art
+	return true
+
+static func align_sprite_base(node: Sprite2D, base_y: float) -> void:
+	if node.texture:
+		node.offset = Vector2(0, base_y / node.scale.y - node.texture.get_height() * 0.5)

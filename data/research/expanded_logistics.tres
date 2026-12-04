@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TechData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/research/tech_data.gd" id="1_tech"]
+
+[resource]
+script = ExtResource("1_tech")
+id = &"expanded_logistics"
+title = "Расширенная логистика"
+description = "Скоростные приводы конвейеров и оптимизация маршрутизации ускоряют переработку сырья."
+branch = "infrastructure"
+cost_ore = 70
+cost_materials = 50
+cost_entity_cores = 0
+ticks_required = 12
+prerequisites = Array[StringName]([])
+min_stage = 5
+unlocks_building = &""
+effect_description = "+30% пропускная способность конвейеров"

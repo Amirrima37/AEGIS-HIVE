@@ -6,6 +6,9 @@
 [resource]
 script = ExtResource("1_script")
 id = &"repair_depot"
+toolbar_category = &"defense"
+toolbar_order = 180
+toolbar_tabs = PackedStringArray("support")
 display_name = "Ремонтный ангар"
 description = "Автоматизированные ремонтные дроны восстанавливают повреждённые здания в радиусе 8 тайлов со скоростью 50 HP/с, расходуя материалы."
 icon = ExtResource("2_sprite")
@@ -22,6 +25,7 @@ ore_consumption = 0
 materials_production = 0
 materials_consumption = 0
 population_capacity = 0
+workers_required = 3
 max_hp = 400
 allowed_layers = "any"
 is_structural = false
@@ -45,3 +49,6 @@ sensor_radius = 0.0
 repair_range = 8.0
 repair_rate = 50.0
 ammo_production = 0
+visual_cluster_group = &""
+supports_rotation = false
+anchor_sockets_id = &""

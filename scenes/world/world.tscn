@@ -13,6 +13,27 @@
 [ext_resource type="Script" path="res://scripts/economy/tick_manager.gd" id="11_tm"]
 [ext_resource type="Script" path="res://scripts/defense/defense_system.gd" id="12_ds"]
 [ext_resource type="Script" path="res://scripts/economy/research_manager.gd" id="13_rm"]
+[ext_resource type="Script" path="res://scripts/combat/enemy_manager.gd" id="14_em"]
+[ext_resource type="Script" path="res://scripts/combat/cataclysm_controller.gd" id="15_cc"]
+[ext_resource type="Script" path="res://scripts/combat/threat_manager.gd" id="16_tm"]
+[ext_resource type="Script" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="17_pcam2d"]
+[ext_resource type="Script" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_noise_emitter_2d.gd" id="18_pcam_emitter"]
+[ext_resource type="Script" path="res://addons/phantom_camera/scripts/resources/phantom_camera_noise_2d.gd" id="19_pcam_noise"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tech_tree_panel.tscn" id="20_tech_tree"]
+[ext_resource type="Script" path="res://scripts/world/procedural_visual_director.gd" id="21_pvd"]
+[ext_resource type="Script" path="res://scripts/world/cataclysm_effects.gd" id="22_cataclysm_fx"]
+[ext_resource type="Shader" path="res://shaders/cataclysm_overlay.gdshader" id="23_cataclysm_shader"]
+
+[sub_resource type="Resource" id="Resource_camera_shake"]
+script = ExtResource("19_pcam_noise")
+amplitude = 10.0
+frequency = 8.0
+randomize_noise_seed = true
+positional_noise = true
+rotational_noise = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cataclysm_overlay"]
+shader = ExtResource("23_cataclysm_shader")
 
 [node name="World" type="Node2D"]
 script = ExtResource("1_world")
@@ -52,3 +73,58 @@ script = ExtResource("13_rm")
 
 [node name="DefenseSystem" type="Node2D" parent="."]
 script = ExtResource("12_ds")
+
+[node name="EnemyManager" type="Node2D" parent="."]
+script = ExtResource("14_em")
+
+[node name="CataclysmController" type="Node" parent="."]
+script = ExtResource("15_cc")
+
+[node name="ThreatManager" type="Node" parent="."]
+script = ExtResource("16_tm")
+
+[node name="ProceduralVisualDirector" type="Node2D" parent="."]
+script = ExtResource("21_pvd")
+
+[node name="PhantomCamera2D" type="Node2D" parent="."]
+position = Vector2(245, 255)
+script = ExtResource("17_pcam2d")
+priority = 10
+zoom = Vector2(0.74, 0.74)
+tween_on_load = false
+limit_left = -8192
+limit_top = -4096
+limit_right = 8192
+limit_bottom = 4096
+noise_emitter_layer = 1
+
+[node name="CameraShakeEmitter" type="Node2D" parent="."]
+script = ExtResource("18_pcam_emitter")
+noise = SubResource("Resource_camera_shake")
+growth_time = 0.02
+duration = 0.14
+decay_time = 0.24
+noise_emitter_layer = 1
+
+[node name="CataclysmEffects" type="CanvasLayer" parent="."]
+layer = 1
+script = ExtResource("22_cataclysm_fx")
+
+[node name="ColonyFrame" type="BackBufferCopy" parent="CataclysmEffects"]
+visible = false
+copy_mode = 2
+
+[node name="Overlay" type="ColorRect" parent="CataclysmEffects"]
+visible = false
+material = SubResource("ShaderMaterial_cataclysm_overlay")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TechTreeOverlayLayer" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="TechTreePanel" parent="TechTreeOverlayLayer" instance=ExtResource("20_tech_tree")]

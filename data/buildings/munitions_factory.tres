@@ -6,6 +6,9 @@
 [resource]
 script = ExtResource("1_script")
 id = &"munitions_factory"
+toolbar_category = &"defense"
+toolbar_order = 160
+toolbar_tabs = PackedStringArray("ammo")
 display_name = "Патронный завод"
 description = "Производит стандартные снаряды и бронебойные боеприпасы из руды и материалов для снабжения турелей."
 icon = ExtResource("2_sprite")
@@ -22,6 +25,7 @@ ore_consumption = 2
 materials_production = 0
 materials_consumption = 1
 population_capacity = 0
+workers_required = 4
 max_hp = 350
 allowed_layers = "any"
 is_structural = false
@@ -45,3 +49,6 @@ sensor_radius = 0.0
 repair_range = 8.0
 repair_rate = 0.0
 ammo_production = 30
+visual_cluster_group = &"ind"
+supports_rotation = false
+anchor_sockets_id = &""

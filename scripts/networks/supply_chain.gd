@@ -123,3 +123,49 @@ func recalculate_chain(all_buildings: Array[Building]) -> void:
 			
 	if EventBus and EventBus.has_signal("network_updated"):
 		EventBus.network_updated.emit("supply")
+
+func _is_active_supply_source(b: Building) -> bool:
+	if not is_instance_valid(b) or b.data == null or b.current_hp <= 0:
+		return false
+	if b.data.network_type != "supply_source":
+		return false
+	var combat_locked := GameState != null and GameState.has_method("is_blocked_by_combat_mode") and GameState.is_blocked_by_combat_mode(b.data)
+	return not combat_locked and b.connected_to_power and not b.is_brownout_offline
+
+func get_conducting_edges() -> Array:
+	# В визуальном оверлее отображаем только те рёбра, по которым реально идёт активный поток от работающих источников снабжения
+	var active_set: Dictionary = {}
+	var queue: Array[Building] = []
+	for node_key in _nodes:
+		var b := node_key as Building
+		if _is_active_supply_source(b):
+			active_set[b] = true
+			queue.append(b)
+
+	while queue.size() > 0:
+		var curr := queue.pop_front() as Building
+		if not is_instance_valid(curr) or not is_supply_conductor(curr):
+			continue
+		if _adjacency.has(curr):
+			for neighbor_var in _adjacency[curr]:
+				var neighbor := neighbor_var as Building
+				if is_instance_valid(neighbor) and neighbor.current_hp > 0:
+					if not active_set.has(neighbor):
+						active_set[neighbor] = true
+						if is_supply_conductor(neighbor):
+							queue.append(neighbor)
+
+	var result: Array = []
+	for edge in get_all_edges():
+		var u := edge[0] as Building
+		var v := edge[1] as Building
+		if not is_instance_valid(u) or not is_instance_valid(v):
+			continue
+		if u.current_hp <= 0 or v.current_hp <= 0:
+			continue
+		if not active_set.has(u) or not active_set.has(v):
+			continue
+		if not (is_supply_conductor(u) or is_supply_conductor(v)):
+			continue
+		result.append(edge)
+	return result

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TechData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/research/tech_data.gd" id="1_tech"]
+
+[resource]
+script = ExtResource("1_tech")
+id = &"aegis_protocol"
+title = "Протокол «Эгида»"
+description = "Герметичное укрытие населения под защитой ярусов и принудительная боевая готовность куполов силовых щитов."
+branch = "defense"
+cost_ore = 40
+cost_materials = 40
+cost_entity_cores = 0
+ticks_required = 8
+prerequisites = Array[StringName]([])
+min_stage = 3
+unlocks_building = &""
+effect_description = "Открывает директиву «Протокол Эгида»"

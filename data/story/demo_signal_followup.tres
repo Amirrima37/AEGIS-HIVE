@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/story_event.gd" id="1_event"]
+[ext_resource type="Script" path="res://scripts/story/story_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://data/story/demo_dispatcher.tres" id="3_actor"]
+
+[sub_resource type="Resource" id="Line_report"]
+script = ExtResource("2_line")
+actor = ExtResource("3_actor")
+text = "Вижу новую буровую. Показания совпали: маяк передавал давление в старом пробном стволе. Сверку занесла в журнал. Спасибо, командный центр."
+
+[resource]
+script = ExtResource("1_event")
+id = &"demo_signal_followup"
+trigger = 1
+trigger_value = &"excavation_rig"
+required_flags = Dictionary[StringName, String]({&"demo_beacon": "check"})
+entry_line = &"report"
+lines = Dictionary[StringName, ExtResource("2_line")]({&"report": SubResource("Line_report")})

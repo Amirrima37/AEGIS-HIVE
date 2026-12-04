@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TechData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/research/tech_data.gd" id="1_tech"]
+
+[resource]
+script = ExtResource("1_tech")
+id = &"cascade_network"
+title = "Каскадная сеть"
+description = "Индуктивная ретрансляция позволяет передавать энергию напрямую через 2 тайла без кабеля."
+branch = "energy"
+cost_ore = 150
+cost_materials = 120
+cost_entity_cores = 0
+ticks_required = 24
+prerequisites = Array[StringName]([&"powerful_reactor"])
+min_stage = 5
+unlocks_building = &""
+effect_description = "Энергосеть через 2 тайла без кабеля"

@@ -7,26 +7,48 @@ signal wall_destroyed(building_id: Variant)
 
 @export var building_manager: BuildingManager = null
 @export var network_manager: NetworkManager = null
+@export var enemy_manager: Node = null
 
 var turret_manager: TurretManager = null
 var shield_controller: ShieldController = null
 var ammo_supply: AmmoSupply = null
 var repair_depot: RepairDepot = null
 
+var _combat_scan_timer: float = 0.0
+const COMBAT_SCAN_INTERVAL: float = 0.15
+
 func _ready() -> void:
 	_find_managers()
 	_setup_subsystems()
 	_connect_events()
+
+func _process(delta: float) -> void:
+	if GameState and (GameState.is_paused or GameState.game_speed <= 0.0):
+		return
+	if enemy_manager == null or not is_instance_valid(enemy_manager) or turret_manager == null:
+		return
+	var scaled := delta * (GameState.game_speed if GameState else 1.0)
+	_combat_scan_timer += scaled
+	if _combat_scan_timer >= COMBAT_SCAN_INTERVAL:
+		_combat_scan_timer = 0.0
+		if enemy_manager.has_method("get_alive_enemies"):
+			var alive: Array = enemy_manager.get_alive_enemies()
+			if not alive.is_empty():
+				turret_manager.scan_and_fire_all(alive)
 
 func _find_managers() -> void:
 	if building_manager == null and is_inside_tree():
 		building_manager = get_tree().root.find_child("BuildingManager", true, false)
 	if network_manager == null and is_inside_tree():
 		network_manager = get_tree().root.find_child("NetworkManager", true, false)
+	if enemy_manager == null and is_inside_tree():
+		enemy_manager = get_tree().root.find_child("EnemyManager", true, false)
 
-func init(p_building_manager: BuildingManager, p_network_manager: NetworkManager = null) -> void:
+func init(p_building_manager: BuildingManager, p_network_manager: NetworkManager = null, p_enemy_manager: Node = null) -> void:
 	building_manager = p_building_manager
 	network_manager = p_network_manager
+	if p_enemy_manager != null:
+		enemy_manager = p_enemy_manager
 	_setup_subsystems()
 
 func _setup_subsystems() -> void:
@@ -126,6 +148,14 @@ func get_armor_deck_at(target_z: int, grid_pos: Vector2i) -> Building:
 func is_position_armor_covered(target_z: int, grid_pos: Vector2i) -> bool:
 	return get_armor_deck_at(target_z, grid_pos) != null
 
+## Возвращает true, только если ВСЯ площадь tile_size перекрыта бронепалубой сверху
+func is_area_armor_covered(target_z: int, grid_pos: Vector2i, tile_size: Vector2i = Vector2i(1, 1)) -> bool:
+	for dx in range(maxi(1, tile_size.x)):
+		for dy in range(maxi(1, tile_size.y)):
+			if not is_position_armor_covered(target_z, grid_pos + Vector2i(dx, dy)):
+				return false
+	return true
+
 ## Перехватывает урон от атак сверху (кислотный дождь / воздушный обстрел) бронепалубами
 ## Последовательно гасит урон через все защитные палубы в порядке убывания Z-яруса
 func absorb_overhead_damage(target_z: int, grid_pos: Vector2i, damage: int) -> int:
@@ -144,6 +174,20 @@ func absorb_overhead_damage(target_z: int, grid_pos: Vector2i, damage: int) -> i
 		deck.take_damage(absorbed)
 		remaining_damage -= absorbed
 	return max(0, remaining_damage)
+
+## Единая маршрутизация урона по зданиям: сначала поглощение куполом щита, остаток идёт в take_damage()
+func route_building_damage(building: Building, amount: int) -> int:
+	if not is_instance_valid(building) or amount <= 0 or building.current_hp <= 0:
+		return 0
+	var remaining := amount
+	if shield_controller != null:
+		var t_size := building.data.tile_size if building.data else Vector2i(1, 1)
+		remaining = shield_controller.absorb_damage(building.z_level, building.grid_position, remaining, t_size)
+	if remaining > 0:
+		building.take_damage(remaining)
+	if EventBus and EventBus.has_signal("base_under_attack"):
+		EventBus.base_under_attack.emit(building.global_position, building.z_level)
+	return remaining
 
 func get_layer_armor_decks_protecting(target_z: int) -> Array[Building]:
 	var result: Array[Building] = []

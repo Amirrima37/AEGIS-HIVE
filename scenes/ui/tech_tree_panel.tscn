@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/tech_tree_panel.gd" id="1_panel"]
+[ext_resource type="Script" path="res://addons/tree_maps/nodes/tree_map.gd" id="2_treemap"]
+
+[node name="TechTreePanel" type="PanelContainer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = 84.0
+offset_right = -48.0
+offset_bottom = -84.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_panel")
+
+[node name="BackdropDim" type="ColorRect" parent="."]
+show_behind_parent = true
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.05, 0.5)
+
+[node name="MainVBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderBar" type="HBoxContainer" parent="MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="MainVBox/HeaderBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.78, 0.25, 1)
+theme_override_font_sizes/font_size = 22
+text = "Дерево технологий"
+
+[node name="Spacer" type="Control" parent="MainVBox/HeaderBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LabelRP" type="Label" parent="MainVBox/HeaderBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "🔬 ОИ: 0   |   🔮 Ядра: 0"
+
+[node name="BtnClose" type="Button" parent="MainVBox/HeaderBar"]
+custom_minimum_size = Vector2(110, 32)
+layout_mode = 2
+text = "✕ ЗАКРЫТЬ"
+
+[node name="HSepTop" type="HSeparator" parent="MainVBox"]
+layout_mode = 2
+
+[node name="GraphView" type="Panel" parent="MainVBox"]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 0
+
+[node name="Graph" type="Node2D" parent="MainVBox/GraphView"]
+
+[node name="TreeMap" type="Node2D" parent="MainVBox/GraphView/Graph"]
+script = ExtResource("2_treemap")
+line_thickness = 3.0
+
+[node name="BranchLabels" type="Node2D" parent="MainVBox/GraphView/Graph"]
+
+[node name="HSepBottom" type="HSeparator" parent="MainVBox"]
+layout_mode = 2
+
+[node name="FooterBar" type="HBoxContainer" parent="MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DetailLabel" type="Label" parent="MainVBox/FooterBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.82, 0.86, 0.92, 1)
+theme_override_font_sizes/font_size = 17
+text = "Выберите узел в дереве технологий."
+autowrap_mode = 3
+
+[node name="BtnResearchSelected" type="Button" parent="MainVBox/FooterBar"]
+visible = false
+custom_minimum_size = Vector2(160, 32)
+layout_mode = 2
+text = "🔬 ИССЛЕДОВАТЬ"

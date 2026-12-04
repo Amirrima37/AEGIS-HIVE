@@ -1,0 +1,116 @@
+name: Windows x64 Build & Installer CI
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test-windows:
+    name: Build, Test & Package Windows x64
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    env:
+      GODOT_VERSION: "4.7.2"
+      GODOT_CHANNEL: "stable"
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify Virtual Filesystem Casing
+        run: python scripts/tools/lint_file_casing.py
+
+      - name: Cache Godot Win64 Binary & Export Templates
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            C:\godot-ci
+            ${{ runner.temp }}\godot_templates_cache
+          key: godot-${{ env.GODOT_VERSION }}-${{ env.GODOT_CHANNEL }}-win64-v1
+
+      - name: Download Godot Win64 Binary & Windows Export Templates
+        shell: pwsh
+        run: |
+          $godotDir = "C:\godot-ci"
+          $godotBin = "$godotDir\Godot_v$env:GODOT_VERSION-$env:GODOT_CHANNEL`_win64_console.exe"
+          New-Item -ItemType Directory -Force -Path $godotDir | Out-Null
+
+          if (-not (Test-Path $godotBin)) {
+            $url = "https://github.com/godotengine/godot-builds/releases/download/$env:GODOT_VERSION-$env:GODOT_CHANNEL/Godot_v$env:GODOT_VERSION-$env:GODOT_CHANNEL`_win64.exe.zip"
+            Write-Host "Downloading Godot Win64 from $url..."
+            Invoke-WebRequest -Uri $url -OutFile "$env:TEMP\godot_win64.zip"
+            Expand-Archive -Path "$env:TEMP\godot_win64.zip" -DestinationPath $godotDir -Force
+            Remove-Item "$env:TEMP\godot_win64.zip" -Force
+          }
+
+          $tplTarget = Join-Path $env:APPDATA "Godot\export_templates\$env:GODOT_VERSION.$env:GODOT_CHANNEL"
+          $tplCache = Join-Path $env:RUNNER_TEMP "godot_templates_cache"
+          New-Item -ItemType Directory -Force -Path $tplTarget | Out-Null
+
+          if (Test-Path "$tplCache\windows_release_x86_64.exe") {
+            Copy-Item "$tplCache\*" $tplTarget -Force
+          } else {
+            python scripts/tools/fetch_export_templates.py --platforms windows
+            New-Item -ItemType Directory -Force -Path $tplCache | Out-Null
+            Copy-Item "$tplTarget\*" $tplCache -Force
+          }
+
+          echo "$godotDir" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Import Project Assets
+        shell: pwsh
+        run: |
+          & "C:\godot-ci\Godot_v$env:GODOT_VERSION-$env:GODOT_CHANNEL`_win64_console.exe" --path . --headless --import
+
+      - name: Run Full Headless Test Suite
+        shell: pwsh
+        run: |
+          & "C:\godot-ci\Godot_v$env:GODOT_VERSION-$env:GODOT_CHANNEL`_win64_console.exe" --path . --headless "res://tests/test_runner.tscn"
+
+      - name: Export Windows Release & Compile Installers
+        shell: pwsh
+        run: |
+          $godotExe = "C:\godot-ci\Godot_v$env:GODOT_VERSION-$env:GODOT_CHANNEL`_win64_console.exe"
+          ./scripts/windows/build_windows.ps1 -GodotExe $godotExe -SkipTests -RequireInstaller
+
+      - name: Verify per-user install, update and removal
+        shell: pwsh
+        run: |
+          $target = Join-Path $env:RUNNER_TEMP ("Aegis test " + [guid]::NewGuid())
+          $argsList = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /NOICONS /CURRENTUSER /TASKS="" /DIR="{0}"' -f $target
+          foreach ($pass in 1..2) {
+            $p = Start-Process ./builds/installer/AegisHive-Setup-x64.exe -ArgumentList $argsList -WindowStyle Hidden -Wait -PassThru
+            if ($p.ExitCode -or (Get-FileHash "$target/aegis-hive.pck").Hash -ne (Get-FileHash ./builds/windows/aegis-hive.pck).Hash) { throw "Install/update failed" }
+          }
+          $p = Start-Process "$target/unins000.exe" -ArgumentList "/VERYSILENT /NORESTART" -WindowStyle Hidden -Wait -PassThru
+          if ($p.ExitCode -or (Test-Path "$target/aegis-hive.exe") -or (Test-Path "$target/aegis-hive.pck")) { throw "Uninstall failed" }
+
+      - name: Upload Windows Portable & Installers Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: aegis-hive-windows-x86_64
+          path: |
+            builds/aegis-hive-windows-x86_64-portable.zip
+            builds/installer/AegisHive-Setup-x64.exe
+            builds/installer/AegisHive-WebSetup.exe
+
+      - name: Publish GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            builds/aegis-hive-windows-x86_64-portable.zip
+            builds/installer/AegisHive-Setup-x64.exe
+            builds/installer/AegisHive-WebSetup.exe

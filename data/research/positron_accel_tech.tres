@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TechData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/research/tech_data.gd" id="1_tech"]
+
+[resource]
+script = ExtResource("1_tech")
+id = &"positron_accel_tech"
+title = "Позитронный ускоритель"
+description = "Проект мегаструктуры: кольцевой ускоритель частиц, вырабатывающий колоссальные объёмы энергии."
+branch = "energy"
+cost_ore = 300
+cost_materials = 250
+cost_entity_cores = 5
+ticks_required = 40
+prerequisites = Array[StringName]([&"superconductivity"])
+min_stage = 5
+unlocks_building = &"positron_accelerator"
+effect_description = "Разблокировка мегапроекта Позитронный ускоритель"

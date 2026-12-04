@@ -9,3 +9,8 @@ graphify-out/
 scratch/
 __pycache__/
 *.pyc
+
+# Prevent 100MB+ release binaries from bloating Git clone or exceeding GitHub limits
+/aegis-hive.exe
+/aegis-hive.pck
+/aegis-hive.x86_64

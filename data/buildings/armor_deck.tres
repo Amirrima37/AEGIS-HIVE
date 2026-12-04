@@ -6,6 +6,9 @@
 [resource]
 script = ExtResource("1_bd")
 id = &"armor_deck"
+toolbar_category = &"defense"
+toolbar_order = 190
+toolbar_tabs = PackedStringArray("combat")
 display_name = "Бронепалуба"
 description = "Массивное бронированное перекрытие для верхних ярусов (z >= +1). Перехватывает и гасит воздушные/орбитальные атаки для всех сооружений на ярусах ниже."
 icon = ExtResource("2_tex")
@@ -23,3 +26,6 @@ is_connector = false
 is_defense = true
 defense_role = "armor_deck"
 is_solid = false
+visual_cluster_group = &"wall"
+supports_rotation = false
+anchor_sockets_id = &""

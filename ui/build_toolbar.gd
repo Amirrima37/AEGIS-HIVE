@@ -18,6 +18,8 @@ var _demolish_button: Button = null
 var _active_category: String = ""
 var _active_sub_tab: String = "all"
 var _selected_building: BuildingData = null
+var _is_switching_mode: bool = false
+var _is_demolishing: bool = false
 
 # UI Node References
 var root_vbox: VBoxContainer = null
@@ -30,65 +32,45 @@ var dock_panel: PanelContainer = null
 var dock_buttons_container: HBoxContainer = null
 var _is_compact: bool = false
 
-const BUILDING_PATHS = [
-	"res://data/buildings/command_center.tres",
-	"res://data/buildings/fusion_reactor.tres",
-	"res://data/buildings/quarry.tres",
-	"res://data/buildings/factory.tres",
-	"res://data/buildings/habitation_block.tres",
-	"res://data/buildings/support_pillar.tres",
-	"res://data/buildings/excavation_rig.tres",
-	"res://data/buildings/power_cable.tres",
-	"res://data/buildings/conveyor.tres",
-	"res://data/buildings/shaft_elevator.tres",
-	"res://data/buildings/warehouse.tres",
-	"res://data/buildings/defense_wall.tres",
-	"res://data/buildings/autocannon_turret.tres",
-	"res://data/buildings/heavy_railgun.tres",
-	"res://data/buildings/shield_generator.tres",
-	"res://data/buildings/munitions_factory.tres",
-	"res://data/buildings/sensor_tower.tres",
-	"res://data/buildings/repair_depot.tres",
-	"res://data/buildings/armor_deck.tres"
-]
-
 const CATEGORY_DEFS = {
 	"city": {
 		"title": "ГОРОД",
 		"icon": "🏛",
 		"tabs": {
-			"all": {"label": "Все", "buildings": ["command_center", "habitation_block"]},
-			"admin": {"label": "Штаб и Жилье", "buildings": ["command_center", "habitation_block"]}
+			"all": {"label": "Все"},
+			"admin": {"label": "Штаб и Жилье"},
+			"science": {"label": "Наука"}
 		}
 	},
 	"production": {
 		"title": "ПРОИЗВОДСТВО",
 		"icon": "⚙",
 		"tabs": {
-			"all": {"label": "Все", "buildings": ["fusion_reactor", "quarry", "excavation_rig", "factory"]},
-			"power": {"label": "Генерация", "buildings": ["fusion_reactor"]},
-			"mining": {"label": "Добыча", "buildings": ["quarry", "excavation_rig"]},
-			"industry": {"label": "Переработка", "buildings": ["factory"]}
+			"all": {"label": "Все"},
+			"power": {"label": "Генерация"},
+			"mining": {"label": "Добыча"},
+			"industry": {"label": "Переработка"},
+			"megaprojects": {"label": "Мегапроекты"}
 		}
 	},
 	"logistics": {
 		"title": "ЛОГИСТИКА",
 		"icon": "🔗",
 		"tabs": {
-			"all": {"label": "Все", "buildings": ["power_cable", "conveyor", "shaft_elevator", "support_pillar", "warehouse"]},
-			"networks": {"label": "Сети", "buildings": ["power_cable", "conveyor"]},
-			"vertical": {"label": "Вертикаль", "buildings": ["shaft_elevator", "support_pillar"]},
-			"storage": {"label": "Склады", "buildings": ["warehouse"]}
+			"all": {"label": "Все"},
+			"networks": {"label": "Сети"},
+			"vertical": {"label": "Вертикаль"},
+			"storage": {"label": "Склады"}
 		}
 	},
 	"defense": {
 		"title": "ОБОРОНА",
 		"icon": "🛡",
 		"tabs": {
-			"all": {"label": "Все", "buildings": ["defense_wall", "autocannon_turret", "heavy_railgun", "shield_generator", "armor_deck", "sensor_tower", "repair_depot", "munitions_factory"]},
-			"combat": {"label": "Орудия и Стены", "buildings": ["defense_wall", "armor_deck", "autocannon_turret", "heavy_railgun"]},
-			"support": {"label": "Щиты и Ремонт", "buildings": ["shield_generator", "sensor_tower", "repair_depot"]},
-			"ammo": {"label": "Боеприпасы", "buildings": ["munitions_factory"]}
+			"all": {"label": "Все"},
+			"combat": {"label": "Орудия и Стены"},
+			"support": {"label": "Щиты и Ремонт"},
+			"ammo": {"label": "Боеприпасы"}
 		}
 	}
 }
@@ -104,19 +86,53 @@ func _ready() -> void:
 		EventBus.build_mode_exited.connect(_update_button_highlights)
 		if EventBus.has_signal("cable_mode_exited"):
 			EventBus.cable_mode_exited.connect(_update_button_highlights)
+		EventBus.demolish_mode_entered.connect(_on_external_demolish_entered)
 		EventBus.demolish_mode_exited.connect(_update_button_highlights)
 		if EventBus.has_signal("game_mode_changed"):
 			EventBus.game_mode_changed.connect(_on_game_mode_changed)
+		if EventBus.has_signal("tech_unlocked"):
+			EventBus.tech_unlocked.connect(_on_tech_state_changed)
+		if EventBus.has_signal("research_completed"):
+			EventBus.research_completed.connect(_on_tech_state_changed)
 	
+	_update_affordability()
+
+func _exit_tree() -> void:
+	if not EventBus:
+		return
+	for pair in [
+		["resource_changed", _on_resources_updated],
+		["building_placed", _on_buildings_updated],
+		["building_removed", _on_buildings_updated],
+		["build_mode_exited", _update_button_highlights],
+		["cable_mode_exited", _update_button_highlights],
+		["demolish_mode_entered", _on_external_demolish_entered],
+		["demolish_mode_exited", _update_button_highlights],
+		["game_mode_changed", _on_game_mode_changed],
+		["tech_unlocked", _on_tech_state_changed],
+		["research_completed", _on_tech_state_changed],
+	]:
+		var sig: String = pair[0]
+		var cb: Callable = pair[1]
+		if EventBus.has_signal(sig) and EventBus.is_connected(sig, cb):
+			EventBus.disconnect(sig, cb)
+
+func _on_tech_state_changed(_id: StringName) -> void:
 	_update_affordability()
 
 func _load_building_data() -> void:
 	_building_resources.clear()
-	for path in BUILDING_PATHS:
-		if ResourceLoader.exists(path):
-			var res = load(path) as BuildingData
-			if res:
-				_building_resources.append(res)
+	for file in ResourceLoader.list_directory("res://data/buildings/"):
+		if file.ends_with(".tres"):
+			var data := load("res://data/buildings/" + file) as BuildingData
+			if data:
+				_building_resources.append(data)
+	_building_resources.sort_custom(func(a: BuildingData, b: BuildingData):
+		if a.toolbar_order == b.toolbar_order:
+			return a.id < b.id
+		return a.toolbar_order < b.toolbar_order
+	)
+
 
 func _build_ui_structure() -> void:
 	for child in get_children():
@@ -180,6 +196,7 @@ func _build_ui_structure() -> void:
 	btn_close.text = " ✕ "
 	btn_close.tooltip_text = "Закрыть панель выбора [ESC]"
 	btn_close.custom_minimum_size = Vector2(28, 26)
+	btn_close.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 	BrutalistTheme.apply_button_styles(btn_close)
 	btn_close.pressed.connect(_close_shelf)
 	header_hbox.add_child(btn_close)
@@ -190,6 +207,7 @@ func _build_ui_structure() -> void:
 	# Cards Grid/Row (all 8 defense cards fit cleanly without scrollbar clipping on desktop)
 	shelf_scroll = ScrollContainer.new()
 	shelf_scroll.custom_minimum_size = Vector2(948, 128)
+	shelf_scroll.mouse_filter = Control.MOUSE_FILTER_PASS
 	shelf_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	shelf_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	shelf_vbox.add_child(shelf_scroll)
@@ -226,6 +244,7 @@ func _build_ui_structure() -> void:
 		btn.name = "BtnCat_" + cat_id
 		btn.custom_minimum_size = Vector2(142, 40)
 		btn.text = "%s %s" % [cat_data["icon"], cat_data["title"]]
+		btn.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 		BrutalistTheme.apply_button_styles(btn)
 		
 		var captured_id = cat_id
@@ -242,6 +261,7 @@ func _build_ui_structure() -> void:
 	_demolish_button.custom_minimum_size = Vector2(110, 40)
 	_demolish_button.text = "🔨 СНОС"
 	_demolish_button.tooltip_text = "Режим деконструкции построек.\nВозвращает 50% потраченных ресурсов."
+	_demolish_button.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 	BrutalistTheme.apply_button_styles(_demolish_button, true)
 	_demolish_button.pressed.connect(_on_demolish_pressed)
 	dock_buttons_container.add_child(_demolish_button)
@@ -289,7 +309,12 @@ func _create_all_building_cards() -> void:
 		if b_data.energy_production > 0:
 			tip += "\nЭнергия: +%d МВт" % b_data.energy_production
 		if b_data.energy_consumption > 0:
-			tip += "\nПотребление: -%d МВт" % b_data.energy_consumption
+			if b_data.defense_role == "shield" or b_data.id == &"shield_generator":
+				tip += "\nПотребление: -%d МВт (только при волне / «Эгиде»; в ожидании 0 МВт)" % b_data.energy_consumption
+			else:
+				tip += "\nПотребление: -%d МВт" % b_data.energy_consumption
+		if b_data.workers_required > 0:
+			tip += "\nПерсонал: 👷 %d чел." % b_data.workers_required
 		if b_data.attack_damage > 0:
 			tip += "\nУрон: %.0f | Скорострельность: %.1f/с" % [b_data.attack_damage, b_data.attack_rate]
 		if b_data.attack_range > 0:
@@ -301,12 +326,19 @@ func _create_all_building_cards() -> void:
 		if b_data.ammo_production > 0:
 			tip += "\nПроизводство патронов: +%d/тик" % b_data.ammo_production
 		if b_data.unlocks_layer_above:
-			tip += "\nОткрывает строительство яруса ВЫШЕ"
+			tip += "\nОткрывает строительство яруса ВЫШЕ (радиус опоры %.1f тайлов)" % BuildingManager.PILLAR_SUPPORT_RADIUS
 		if b_data.unlocks_layer_below:
 			tip += "\nОткрывает проход в ГЕОФРОНТ НИЖЕ (требует энергию)"
+		if b_data.research_points_production > 0:
+			tip += "\nНаука: 🔬 +%d ОИ/тик" % b_data.research_points_production
+		if b_data.required_tech_id != &"":
+			tip += "\nТребует технологию: %s" % str(b_data.required_tech_id)
 		if b_data.allowed_layers == "above_only":
 			tip += "\nТолько верхние ярусы (z >= +1): защищает нижние уровни от атак"
+		elif b_data.allowed_layers in ["underground_only", "below"]:
+			tip += "\nТолько подземные ярусы Геофронта (z < 0)"
 		card_btn.tooltip_text = tip
+		card_btn.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 		
 		BrutalistTheme.apply_button_styles(card_btn)
 		
@@ -337,16 +369,18 @@ func _open_shelf_for_category(cat_id: String) -> void:
 	# Rebuild sub-tabs
 	for child in shelf_tabs_container.get_children():
 		shelf_tabs_container.remove_child(child)
-		child.queue_free()
+		child.free()
 	_sub_tab_buttons.clear()
 	
 	var tabs_def = cat_data["tabs"]
 	for tab_id in tabs_def.keys():
 		var t_info = tabs_def[tab_id]
+		var count := _count_buildings_for_tab(cat_id, tab_id)
 		var btn = Button.new()
 		btn.name = "Tab_" + tab_id
-		btn.text = "%s (%d)" % [t_info["label"], t_info["buildings"].size()]
+		btn.text = "%s (%d)" % [t_info["label"], count]
 		btn.custom_minimum_size = Vector2(0, 24) if _is_compact else Vector2(80, 26)
+		btn.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 		BrutalistTheme.apply_button_styles(btn)
 		btn.add_theme_font_size_override("font_size", 10 if _is_compact else 12)
 		if _is_compact:
@@ -375,19 +409,21 @@ func _on_sub_tab_pressed(tab_id: String) -> void:
 	_sync_panel_bounds()
 	shelf_visibility_changed.emit(true)
 
+func _count_buildings_for_tab(cat_id: String, tab_id: String) -> int:
+	var count := 0
+	for b_data in _building_resources:
+		if b_data.toolbar_category == cat_id and (tab_id == "all" or tab_id in b_data.toolbar_tabs):
+			count += 1
+	return count
+
 func _filter_cards() -> void:
 	if not CATEGORY_DEFS.has(_active_category):
 		return
 		
-	var cat_data = CATEGORY_DEFS[_active_category]
-	var active_tab_info = cat_data["tabs"].get(_active_sub_tab, cat_data["tabs"]["all"])
-	var visible_ids: Array = active_tab_info["buildings"]
-	
 	for b_data in _building_resources:
 		var btn: Button = _building_buttons.get(b_data)
 		if btn:
-			var b_id_str = str(b_data.id)
-			btn.visible = visible_ids.has(b_id_str)
+			btn.visible = b_data.toolbar_category == _active_category and (_active_sub_tab == "all" or _active_sub_tab in b_data.toolbar_tabs)
 
 func _close_shelf() -> void:
 	var was_visible = shelf_panel.visible if is_instance_valid(shelf_panel) else false
@@ -438,17 +474,34 @@ func _apply_min_size_centered() -> void:
 	offset_bottom = -16.0
 
 func _on_building_button_pressed(data: BuildingData) -> void:
+	_is_switching_mode = true
+	_is_demolishing = false
 	_selected_building = data
 	if data.is_connector and data.network_type in ["power_cable", "supply_cable"]:
 		EventBus.cable_mode_entered.emit(data)
 	else:
 		EventBus.build_mode_entered.emit(data)
+	_is_switching_mode = false
 	_highlight_active_building_card(_building_buttons.get(data))
+	if _demolish_button:
+		BrutalistTheme.set_button_active(_demolish_button, false, true)
+
+func _on_external_demolish_entered() -> void:
+	if _is_switching_mode:
+		return
+	_is_demolishing = true
+	_selected_building = null
+	_highlight_active_building_card(null)
+	if _demolish_button:
+		BrutalistTheme.set_button_active(_demolish_button, true, true)
 
 func _on_demolish_pressed() -> void:
+	_is_switching_mode = true
 	_close_shelf()
 	_selected_building = null
+	_is_demolishing = true
 	EventBus.demolish_mode_entered.emit()
+	_is_switching_mode = false
 	_highlight_active_building_card(null)
 	if _demolish_button:
 		BrutalistTheme.set_button_active(_demolish_button, true, true)
@@ -468,7 +521,10 @@ func _update_sub_tab_highlights() -> void:
 		BrutalistTheme.set_button_active(btn, tab_id == _active_sub_tab)
 
 func _update_button_highlights() -> void:
+	if _is_switching_mode:
+		return
 	_selected_building = null
+	_is_demolishing = false
 	_highlight_active_building_card(null)
 	if _demolish_button:
 		BrutalistTheme.set_button_active(_demolish_button, false, true)
@@ -476,21 +532,29 @@ func _update_button_highlights() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		var code = event.physical_keycode if event.physical_keycode != 0 else event.keycode
-		if code == KEY_ESCAPE:
-			if _selected_building != null:
-				var was_connector = _selected_building.is_connector and _selected_building.network_type in ["power_cable", "supply_cable"]
-				_selected_building = null
-				_highlight_active_building_card(null)
-				if was_connector:
-					EventBus.cable_mode_exited.emit()
-				else:
-					EventBus.build_mode_exited.emit()
-				get_viewport().set_input_as_handled()
-				return
-			if shelf_panel and shelf_panel.visible:
-				_close_shelf()
-				get_viewport().set_input_as_handled()
-				return
+		if code == KEY_ESCAPE and cancel_build_input():
+			get_viewport().set_input_as_handled()
+
+func cancel_build_input() -> bool:
+	if _is_demolishing:
+		_is_demolishing = false
+		if _demolish_button:
+			BrutalistTheme.set_button_active(_demolish_button, false, true)
+		EventBus.demolish_mode_exited.emit()
+		return true
+	if _selected_building != null:
+		var was_connector := _selected_building.is_connector and _selected_building.network_type in ["power_cable", "supply_cable"]
+		_selected_building = null
+		_highlight_active_building_card(null)
+		if was_connector:
+			EventBus.cable_mode_exited.emit()
+		else:
+			EventBus.build_mode_exited.emit()
+		return true
+	if shelf_panel and shelf_panel.visible:
+		_close_shelf()
+		return true
+	return false
 
 func _on_resources_updated(_res_name: String, _amount: int) -> void:
 	_update_affordability()
@@ -501,7 +565,16 @@ func _on_buildings_updated(_b: Node2D) -> void:
 func _on_game_mode_changed(_mode_name: String) -> void:
 	_update_affordability()
 
+func is_building_tech_unlocked(b_data: BuildingData) -> bool:
+	if b_data == null or b_data.required_tech_id == &"":
+		return true
+	if GameState and GameState.has_method("is_unlimited_mode") and GameState.is_unlimited_mode():
+		return true
+	return GameState != null and GameState.is_tech_unlocked(b_data.required_tech_id)
+
 func _update_affordability() -> void:
+	if not is_inside_tree():
+		return
 	var bm = get_tree().root.find_child("BuildingManager", true, false)
 	
 	for b_data in _building_buttons.keys():
@@ -509,19 +582,24 @@ func _update_affordability() -> void:
 		if not is_instance_valid(btn):
 			continue
 			
-		var can_afford = ResourceManager.can_afford({
+		var costs := {
 			"ore": b_data.cost_ore,
 			"materials": b_data.cost_materials
-		})
+		}
+		if b_data.cost_energy_initial > 0:
+			costs["energy"] = b_data.cost_energy_initial
+		var can_afford = ResourceManager.can_afford(costs)
 		
 		var unique_blocked = false
 		if b_data.id == &"command_center" and bm and bm.has_method("get_building_count"):
 			if bm.get_building_count(&"command_center") > 0:
 				unique_blocked = true
+
+		var tech_unlocked = is_building_tech_unlocked(b_data)
 				
-		if can_afford and not unique_blocked:
+		if can_afford and not unique_blocked and tech_unlocked:
 			btn.disabled = false
 			btn.modulate = Color(1.0, 1.0, 1.0, 1.0)
 		else:
 			btn.disabled = true
-			btn.modulate = Color(0.85, 0.72, 0.72, 0.75)
+			btn.modulate = Color(0.68, 0.68, 0.76, 0.65) if not tech_unlocked else Color(0.85, 0.72, 0.72, 0.75)

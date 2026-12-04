@@ -6,6 +6,9 @@
 [resource]
 script = ExtResource("1_script")
 id = &"conveyor"
+toolbar_category = &"logistics"
+toolbar_order = 90
+toolbar_tabs = PackedStringArray("networks")
 display_name = "Конвейер"
 description = "Транспортная линия для доставки руды от карьеров к заводам и складам."
 icon = ExtResource("2_sprite")
@@ -31,3 +34,6 @@ is_connector = true
 connection_range = 1
 throughput = 0
 connects_layers = false
+visual_cluster_group = &"conduit"
+supports_rotation = true
+anchor_sockets_id = &""

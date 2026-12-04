@@ -6,6 +6,9 @@
 [resource]
 script = ExtResource("1_script")
 id = &"excavation_rig"
+toolbar_category = &"production"
+toolbar_order = 70
+toolbar_tabs = PackedStringArray("mining")
 display_name = "Буровая установка"
 description = "Глубинная геотермальная буровая система. Необходима для вскрытия подземных ярусов."
 icon = ExtResource("2_sprite")
@@ -22,6 +25,7 @@ ore_consumption = 0
 materials_production = 0
 materials_consumption = 0
 population_capacity = 0
+workers_required = 5
 max_hp = 300
 allowed_layers = "any"
 is_structural = true
@@ -32,3 +36,6 @@ is_connector = false
 connection_range = 1
 throughput = 0
 connects_layers = false
+visual_cluster_group = &""
+supports_rotation = false
+anchor_sockets_id = &""

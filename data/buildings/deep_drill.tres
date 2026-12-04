@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BuildingData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/buildings/building_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/deep_drill.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"deep_drill"
+toolbar_category = &"production"
+toolbar_order = 220
+toolbar_tabs = PackedStringArray("mining", "megaprojects")
+display_name = "Буровая «Сердце»"
+description = "Мегапроект добычи: сверхглубокий промышленный комплекс Геофронта (+15 руды, +5 материалов/тик)."
+icon = ExtResource("2_sprite")
+sprite = ExtResource("2_sprite")
+tile_size = Vector2i(2, 2)
+cost_ore = 400
+cost_materials = 350
+cost_energy_initial = 80
+energy_production = 0
+energy_consumption = 20
+power_priority = 2
+ore_production = 15
+ore_consumption = 0
+materials_production = 5
+materials_consumption = 0
+population_capacity = 0
+workers_required = 12
+research_points_production = 0
+max_hp = 400
+allowed_layers = "underground_only"
+is_structural = false
+unlocks_layer_above = false
+unlocks_layer_below = false
+required_tech_id = &"deep_drill_tech"
+network_type = "supply_source"
+is_connector = false
+connection_range = 1
+throughput = 0
+connects_layers = false
+base_offset_y = 0.0
+is_defense = false
+defense_role = ""
+is_solid = false
+visual_cluster_group = &"megaproject"
+supports_rotation = false
+anchor_sockets_id = &"sock_deep_drill"

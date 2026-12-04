@@ -21,6 +21,7 @@ const TEXT_BRIGHT = Color(0.95, 0.97, 1.0, 1.0)
 const TEXT_MUTED = Color(0.58, 0.64, 0.72, 1.0)
 const TEXT_AMBER = Color(0.96, 0.62, 0.07, 1.0)
 const TEXT_RED = Color(0.94, 0.38, 0.38, 1.0)
+const ACCENT_CYAN = Color(0.28, 0.78, 0.94, 1.0)
 
 static func create_panel_style(bg: Color = BG_PANEL, border: Color = BORDER_DARK, corner: int = 3, padding: int = 6) -> StyleBoxFlat:
 	var sb = StyleBoxFlat.new()

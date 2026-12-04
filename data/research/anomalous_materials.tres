@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TechData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/research/tech_data.gd" id="1_tech"]
+
+[resource]
+script = ExtResource("1_tech")
+id = &"anomalous_materials"
+title = "Аномальные материалы"
+description = "Каталитический синтез руды при резонансном воздействии накопленных ядер Сущностей."
+branch = "xenoscience"
+cost_ore = 180
+cost_materials = 150
+cost_entity_cores = 4
+ticks_required = 28
+prerequisites = Array[StringName]([&"xenology_tier1"])
+min_stage = 5
+unlocks_building = &""
+effect_description = "+2 руды за тик при наличии entity_cores"

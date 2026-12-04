@@ -6,6 +6,9 @@
 [resource]
 script = ExtResource("1_script")
 id = &"power_cable"
+toolbar_category = &"logistics"
+toolbar_order = 80
+toolbar_tabs = PackedStringArray("networks")
 display_name = "Энергокабель"
 description = "Силовой кабель для распределения энергии между зданиями улья."
 icon = ExtResource("2_sprite")
@@ -31,3 +34,6 @@ is_connector = true
 connection_range = 1
 throughput = 0
 connects_layers = false
+visual_cluster_group = &"conduit"
+supports_rotation = true
+anchor_sockets_id = &""

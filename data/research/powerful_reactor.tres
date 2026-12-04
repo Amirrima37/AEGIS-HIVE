@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TechData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/research/tech_data.gd" id="1_tech"]
+
+[resource]
+script = ExtResource("1_tech")
+id = &"powerful_reactor"
+title = "Мощный реактор"
+description = "Усиленное магнитное удержание плазмы повышает выработку термоядерных реакторов."
+branch = "energy"
+cost_ore = 100
+cost_materials = 80
+cost_entity_cores = 0
+ticks_required = 18
+prerequisites = Array[StringName]([&"cable_resonance"])
+min_stage = 5
+unlocks_building = &""
+effect_description = "+50% выработка fusion_reactor"

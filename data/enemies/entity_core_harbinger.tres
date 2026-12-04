@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemy_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/entity_core_harbinger.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"entity_core_harbinger"
+display_name = "Предвестник Белого Ядра"
+enemy_role = "entity"
+sprite = ExtResource("2_sprite")
+tile_size = Vector2i(3, 3)
+max_hp = 4500
+anomaly_shield_hp = 2000
+move_speed = 0.65
+attack_damage = 220
+attack_interval = 2.0
+target_priority = "command_center"
+spawns_underground = false
+core_drop = 1
+base_offset_y = -68.0

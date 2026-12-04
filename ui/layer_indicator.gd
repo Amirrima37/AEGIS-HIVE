@@ -29,19 +29,15 @@ func _ready() -> void:
 	
 	if btn_add_above:
 		BrutalistTheme.apply_button_styles(btn_add_above)
-		btn_add_above.tooltip_text = "Создать строительный ярус выше [Shift+Q]\nТребует Опорную колонну на верхнем ярусе (в режиме Стандарт)"
 		btn_add_above.pressed.connect(_on_add_above_pressed)
 	if btn_up:
 		BrutalistTheme.apply_button_styles(btn_up)
-		btn_up.tooltip_text = "Переключиться на ярус выше [Q]"
 		btn_up.pressed.connect(func(): EventBus.layer_change_requested.emit(1))
 	if btn_down:
 		BrutalistTheme.apply_button_styles(btn_down)
-		btn_down.tooltip_text = "Переключиться на ярус ниже [E]"
 		btn_down.pressed.connect(func(): EventBus.layer_change_requested.emit(-1))
 	if btn_add_below:
 		BrutalistTheme.apply_button_styles(btn_add_below)
-		btn_add_below.tooltip_text = "Пробурить уровень Геофронта ниже [Shift+E]\nТребует запитанную Буровую установку на нижнем ярусе (в режиме Стандарт)"
 		btn_add_below.pressed.connect(_on_add_below_pressed)
 		
 	if status_label:
@@ -66,6 +62,22 @@ func _ready() -> void:
 		
 	_update_text(GameState.current_layer)
 	_rebuild_layer_list()
+	SettingsManager.settings_applied.connect(_update_shortcuts)
+	_update_shortcuts()
+
+func _update_shortcuts() -> void:
+	var above := SettingsManager.key_label(&"create_layer_above")
+	var below := SettingsManager.key_label(&"create_layer_below")
+	var up := SettingsManager.key_label(&"layer_up")
+	var down := SettingsManager.key_label(&"layer_down")
+	btn_add_above.text = "+ Ярус [%s]" % above
+	btn_add_above.tooltip_text = "Создать строительный ярус выше [%s]\nТребует Опорную колонну на верхнем ярусе (в режиме Стандарт)" % above
+	btn_add_below.text = "+ Геофронт [%s]" % below
+	btn_add_below.tooltip_text = "Пробурить уровень Геофронта ниже [%s]\nТребует запитанную Буровую установку на нижнем ярусе (в режиме Стандарт)" % below
+	btn_up.text = "▲ [%s] Вверх" % up
+	btn_up.tooltip_text = "Переключиться на ярус выше [%s]" % up
+	btn_down.text = "▼ [%s] Вниз" % down
+	btn_down.tooltip_text = "Переключиться на ярус ниже [%s]" % down
 
 func _process(delta: float) -> void:
 	if _status_timer > 0.0:
@@ -171,7 +183,7 @@ func _rebuild_layer_list() -> void:
 		return
 	for c in layers_list.get_children():
 		layers_list.remove_child(c)
-		c.queue_free()
+		c.free()
 	_layer_buttons.clear()
 	
 	var lm = _get_layer_manager()

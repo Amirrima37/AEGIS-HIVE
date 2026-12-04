@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TechData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/research/tech_data.gd" id="1_tech"]
+
+[resource]
+script = ExtResource("1_tech")
+id = &"xenology_tier1"
+title = "Ксеноанализ ядра"
+description = "Изучение аномальных эманаций фауны и кристаллической структуры ядер Сущностей."
+branch = "xenoscience"
+cost_ore = 120
+cost_materials = 100
+cost_entity_cores = 2
+ticks_required = 20
+prerequisites = Array[StringName]([])
+min_stage = 5
+unlocks_building = &""
+effect_description = "Начало ксеноисследований"

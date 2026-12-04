@@ -5,8 +5,11 @@ var layer_manager: Node = null
 var _grid: Dictionary = {} # z: int -> Dictionary (Vector2i -> Building)
 var _blocked_cells: Dictionary = {} # z: int -> Dictionary (Vector2i -> bool)
 var _astar_grids: Dictionary = {} # z: int -> AStarGrid2D
+var grid_revision: int = 0
+var _dirty_chunks: Dictionary = {} # Vector3i(cx, cy, z) -> bool
 
 const DEFAULT_BOUNDS: Rect2i = Rect2i(-128, -128, 256, 256)
+const CHUNK_SIZE: int = 16
 
 func _ready() -> void:
 	if EventBus:
@@ -83,7 +86,25 @@ func _on_layer_removed(z: int) -> void:
 
 func _on_wall_destroyed(w: Node2D) -> void:
 	if is_instance_valid(w) and "grid_position" in w and "z_level" in w:
-		set_blocked(w.z_level, w.grid_position, false)
+		var sz := Vector2i(1, 1)
+		if "data" in w and w.data and "tile_size" in w.data:
+			sz = w.data.tile_size
+		for dx in range(sz.x):
+			for dy in range(sz.y):
+				set_blocked(w.z_level, w.grid_position + Vector2i(dx, dy), false)
+
+func mark_chunk_dirty(z: int, pos: Vector2i) -> void:
+	var cx: int = floori(float(pos.x) / float(CHUNK_SIZE))
+	var cy: int = floori(float(pos.y) / float(CHUNK_SIZE))
+	_dirty_chunks[Vector3i(cx, cy, z)] = true
+	grid_revision += 1
+
+func pop_dirty_chunks() -> Array[Vector3i]:
+	var result: Array[Vector3i] = []
+	for key in _dirty_chunks.keys():
+		result.append(key)
+	_dirty_chunks.clear()
+	return result
 
 func has_tile(z: int, pos: Vector2i) -> bool:
 	var lm = _get_layer_manager()
@@ -120,6 +141,7 @@ func occupy(z: int, origin: Vector2i, size: Vector2i, building: Node2D) -> void:
 		for dy in range(size.y):
 			var pos = origin + Vector2i(dx, dy)
 			_grid[z][pos] = building
+			mark_chunk_dirty(z, pos)
 			if is_solid_building:
 				set_blocked(z, pos, true)
 
@@ -129,7 +151,9 @@ func vacate(z: int, origin: Vector2i, size: Vector2i) -> void:
 	for dx in range(size.x):
 		for dy in range(size.y):
 			var pos = origin + Vector2i(dx, dy)
-			_grid[z].erase(pos)
+			if _grid[z].has(pos):
+				_grid[z].erase(pos)
+				mark_chunk_dirty(z, pos)
 			set_blocked(z, pos, false)
 
 func get_building_at(z: int, pos: Vector2i) -> Node2D:
@@ -155,10 +179,14 @@ func is_blocked(z: int, pos: Vector2i) -> bool:
 func set_blocked(z: int, pos: Vector2i, blocked: bool) -> void:
 	if not _blocked_cells.has(z):
 		_blocked_cells[z] = {}
+	var was_blocked: bool = bool(_blocked_cells[z].get(pos, false))
 	if blocked:
 		_blocked_cells[z][pos] = true
 	else:
 		_blocked_cells[z].erase(pos)
+
+	if was_blocked != blocked:
+		mark_chunk_dirty(z, pos)
 
 	if _astar_grids.has(z):
 		var astar: AStarGrid2D = _astar_grids[z]
@@ -192,3 +220,5 @@ func clear() -> void:
 	_grid.clear()
 	_blocked_cells.clear()
 	_astar_grids.clear()
+	_dirty_chunks.clear()
+	grid_revision = 0

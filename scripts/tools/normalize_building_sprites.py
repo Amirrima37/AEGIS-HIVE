@@ -13,12 +13,13 @@ scripts/tools/normalize_building_sprites.py
 """
 
 import os
-import sys
+import argparse
 from PIL import Image
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SPRITES_DIR = os.path.join(PROJECT_ROOT, 'assets', 'sprites', 'buildings')
 BACKUP_DIR = os.path.join(PROJECT_ROOT, 'assets', 'sprites', 'buildings_backup')
+HD_DIR = os.path.join(PROJECT_ROOT, 'assets', 'sprites', 'buildings_hd')
 
 SPECS = {
     # Base Buildings
@@ -41,6 +42,13 @@ SPECS = {
     'sensor_tower.png': 1,
     'repair_depot.png': 2,
     'armor_deck.png': 2,
+    'research_center.png': 2,
+    'planetary_shield.png': 3,
+    'deep_drill.png': 2,
+    'positron_accelerator.png': 2,
+    'habitation_block_2x2.png': 2,
+    'substation_2x2.png': 2,
+    'sorting_boiler_hub_2x2.png': 2,
 
     # Rotated Variants (90 deg)
     'command_center_rot.png': 3,
@@ -67,6 +75,20 @@ SPECS = {
     'power_cable_corner.png': 1,
     'conveyor_corner.png': 1,
     'defense_wall_corner.png': 1,
+
+    # Rotated Corner Variants (90, 180, 270 deg)
+    'power_cable_corner_rot.png': 1,
+    'power_cable_corner_rot1.png': 1,
+    'power_cable_corner_rot2.png': 1,
+    'power_cable_corner_rot3.png': 1,
+    'conveyor_corner_rot.png': 1,
+    'conveyor_corner_rot1.png': 1,
+    'conveyor_corner_rot2.png': 1,
+    'conveyor_corner_rot3.png': 1,
+    'defense_wall_corner_rot.png': 1,
+    'defense_wall_corner_rot1.png': 1,
+    'defense_wall_corner_rot2.png': 1,
+    'defense_wall_corner_rot3.png': 1,
 }
 
 FIXED_HEIGHTS = {
@@ -95,9 +117,9 @@ def find_bottom_vertex(im):
         bot_x = sum(row_x) / float(len(row_x))
     return bot_x, bot_y
 
-def normalize_sprite(src_path, dst_path, size_tiles, fixed_height=None):
-    target_w = size_tiles * 128
-    target_diamond_h = size_tiles * 64
+def normalize_sprite(src_path, dst_path, size_tiles, fixed_height=None, density=1, canvas_height=None):
+    target_w = size_tiles * 128 * density
+    target_diamond_h = size_tiles * 64 * density
     
     im = Image.open(src_path).convert('RGBA')
     w, h = im.size
@@ -138,33 +160,54 @@ def normalize_sprite(src_path, dst_path, size_tiles, fixed_height=None):
         canvas_h += 1
     if fixed_height is not None and fixed_height > canvas_h:
         canvas_h = fixed_height
+    if canvas_height is not None:
+        canvas_h = canvas_height
         
     out_im = Image.new('RGBA', (target_w, canvas_h), (0, 0, 0, 0))
     target_bot_x = target_w / 2.0
-    target_bot_y = canvas_h - 1 - margin_bottom
+    target_bot_y = canvas_h - (1 + margin_bottom) * density
     
     paste_x = int(round(target_bot_x - s_bot_x))
     paste_y = int(round(target_bot_y - s_bot_y))
-    out_im.paste(scaled, (paste_x, paste_y), scaled)
+    if density == 1:
+        out_im.paste(scaled, (paste_x, paste_y), scaled)
+    else:
+        out_im.paste(scaled, (paste_x, paste_y))
     
     out_im.save(dst_path)
     
     # Проверка
     v_bot_x, v_bot_y = find_bottom_vertex(out_im)
     v_base_cy = v_bot_y - (target_diamond_h / 2.0)
-    offset_y = (target_diamond_h * 0.5 + margin_bottom + 1.0) - canvas_h * 0.5
+    offset_y = target_diamond_h * 0.5 + (margin_bottom + 1.0) * density - canvas_h * 0.5
     
     print(f"[{size_tiles}x{size_tiles}] {os.path.basename(src_path):20s} -> {target_w}x{canvas_h} px | base_center_y={v_base_cy:.1f} | offset_y={offset_y:.1f}")
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--hd', action='store_true', help='Build 2× companions from the original renders')
+    args = parser.parse_args()
     if not os.path.exists(BACKUP_DIR):
         print(f"Error: Backup directory not found: {BACKUP_DIR}")
         return
         
-    print(f"=== Нормализация спрайтов зданий в {SPRITES_DIR} ===")
+    if args.hd:
+        os.makedirs(HD_DIR, exist_ok=True)
+    print(f"=== Нормализация спрайтов зданий в {HD_DIR if args.hd else SPRITES_DIR} ===")
     for filename, size_tiles in SPECS.items():
         src = os.path.join(BACKUP_DIR, filename)
         dst = os.path.join(SPRITES_DIR, filename)
+        if args.hd:
+            if not os.path.isfile(src) or not os.path.isfile(dst) or filename.endswith('_corner_rot1.png'):
+                continue
+            with Image.open(dst) as logical:
+                logical_size = logical.size
+            with Image.open(src) as original:
+                if original.width <= logical_size[0] and original.height <= logical_size[1]:
+                    continue
+            normalize_sprite(src, os.path.join(HD_DIR, filename), size_tiles, density=2,
+                             canvas_height=logical_size[1] * 2)
+            continue
         if not os.path.exists(src) and os.path.exists(dst):
             import shutil
             shutil.copy2(dst, src)

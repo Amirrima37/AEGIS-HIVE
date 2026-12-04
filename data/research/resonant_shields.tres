@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TechData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/research/tech_data.gd" id="1_tech"]
+
+[resource]
+script = ExtResource("1_tech")
+id = &"resonant_shields"
+title = "Резонантные щиты"
+description = "Резонансная модуляция силовых куполов на базе ядер Сущностей защищает щиты даже в ионный шторм."
+branch = "defense"
+cost_ore = 180
+cost_materials = 150
+cost_entity_cores = 3
+ticks_required = 28
+prerequisites = Array[StringName]([&"heavy_caliber"])
+min_stage = 5
+unlocks_building = &""
+effect_description = "+50% HP щитов, устойчивость к ion_storm"

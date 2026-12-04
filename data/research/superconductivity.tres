@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TechData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/research/tech_data.gd" id="1_tech"]
+
+[resource]
+script = ExtResource("1_tech")
+id = &"superconductivity"
+title = "Сверхпроводимость"
+description = "Криогенные сверхпроводники с примесью аномальных ядер сохраняют проводимость открытых кабелей во время ионного шторма."
+branch = "energy"
+cost_ore = 120
+cost_materials = 100
+cost_entity_cores = 1
+ticks_required = 30
+prerequisites = Array[StringName]([&"cascade_network"])
+min_stage = 5
+unlocks_building = &""
+effect_description = "Силовые кабели устойчивы к ионному шторму"

@@ -6,6 +6,9 @@
 [resource]
 script = ExtResource("1_script")
 id = &"support_pillar"
+toolbar_category = &"logistics"
+toolbar_order = 60
+toolbar_tabs = PackedStringArray("vertical")
 display_name = "Опорная колонна"
 description = "Массивная несущая колонна. Необходима для строительства платформ уровнем выше."
 icon = ExtResource("2_sprite")
@@ -31,3 +34,6 @@ is_connector = false
 connection_range = 1
 throughput = 0
 connects_layers = false
+visual_cluster_group = &""
+supports_rotation = false
+anchor_sockets_id = &""

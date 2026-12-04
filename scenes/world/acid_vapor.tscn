@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/cataclysm_plume.gdshader" id="1_plume"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_plume"]
+shader = ExtResource("1_plume")
+
+[sub_resource type="Gradient" id="Gradient_quad"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_quad"]
+gradient = SubResource("Gradient_quad")
+width = 40
+height = 40
+
+[sub_resource type="Gradient" id="Gradient_vapor"]
+offsets = PackedFloat32Array(0, 0.17, 0.45, 1)
+colors = PackedColorArray(0.52, 0.57, 0.42, 0, 0.70, 0.74, 0.53, 0.59, 0.52, 0.57, 0.45, 0.33, 0.38, 0.42, 0.36, 0)
+
+[sub_resource type="Gradient" id="Gradient_splash"]
+offsets = PackedFloat32Array(0, 0.26, 1)
+colors = PackedColorArray(0.75, 0.79, 0.61, 0.92, 0.63, 0.68, 0.46, 0.65, 0.44, 0.48, 0.35, 0)
+
+[sub_resource type="Curve" id="Curve_vapor_growth"]
+_data = [Vector2(0, 0.43), 0.0, 1.0, 0, 0, Vector2(1, 1), 0.24, 0.0, 0, 0]
+point_count = 2
+
+[node name="AcidVapor" type="CPUParticles2D"]
+z_index = 2
+material = SubResource("ShaderMaterial_plume")
+amount = 17
+lifetime = 1.2
+one_shot = true
+explosiveness = 0.65
+texture = SubResource("GradientTexture2D_quad")
+emission_shape = 3
+emission_rect_extents = Vector2(34, 10)
+direction = Vector2(0.5, -1)
+spread = 41.0
+gravity = Vector2(45, -9)
+initial_velocity_min = 18.0
+initial_velocity_max = 48.0
+damping_min = 10.0
+damping_max = 21.0
+angle_min = -100.0
+angle_max = 100.0
+scale_amount_min = 0.37
+scale_amount_max = 1.25
+scale_amount_curve = SubResource("Curve_vapor_growth")
+color_ramp = SubResource("Gradient_vapor")
+
+[node name="RoofSplash" type="CPUParticles2D" parent="."]
+z_index = 1
+amount = 24
+lifetime = 0.28
+lifetime_randomness = 0.25
+one_shot = true
+explosiveness = 0.87
+emission_shape = 3
+emission_rect_extents = Vector2(38, 11)
+direction = Vector2(0, -1)
+spread = 72.0
+gravity = Vector2(0, 465)
+initial_velocity_min = 38.0
+initial_velocity_max = 112.0
+scale_amount_min = 1.1
+scale_amount_max = 2.5
+color_ramp = SubResource("Gradient_splash")

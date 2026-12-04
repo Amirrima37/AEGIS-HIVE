@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="BuildingData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/buildings/building_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/planetary_shield.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"planetary_shield"
+toolbar_category = &"defense"
+toolbar_order = 210
+toolbar_tabs = PackedStringArray("support")
+display_name = "Планетарный щит"
+description = "Мегапроект обороны: проецирует глобальный силовой купол над всей колонией."
+icon = ExtResource("2_sprite")
+sprite = ExtResource("2_sprite")
+tile_size = Vector2i(3, 3)
+cost_ore = 500
+cost_materials = 400
+cost_energy_initial = 100
+energy_production = 0
+energy_consumption = 25
+power_priority = 0
+ore_production = 0
+ore_consumption = 0
+materials_production = 0
+materials_consumption = 0
+population_capacity = 0
+workers_required = 15
+research_points_production = 0
+max_hp = 500
+allowed_layers = "any"
+is_structural = false
+unlocks_layer_above = false
+unlocks_layer_below = false
+required_tech_id = &"planetary_shield_tech"
+network_type = "power_consumer"
+is_connector = false
+connection_range = 1
+throughput = 0
+connects_layers = false
+base_offset_y = 0.0
+is_defense = true
+defense_role = "shield"
+is_solid = false
+shield_radius = 999.0
+visual_cluster_group = &"megaproject"
+supports_rotation = false
+anchor_sockets_id = &"sock_planetary_shield"

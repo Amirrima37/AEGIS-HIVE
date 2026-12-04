@@ -19,6 +19,10 @@ SCRIPT_DIR="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
 BIN_NAME="aegis-hive.x86_64"
 EXEC_PATH="$SCRIPT_DIR/$BIN_NAME"
 
+if [[ ! -f "$EXEC_PATH" && -f "$SCRIPT_DIR/../../project.godot" ]]; then
+    EXEC_PATH="$SCRIPT_DIR/../../builds/linux/$BIN_NAME"
+fi
+
 # Parse arguments and provide compatibility fallbacks
 EXTRA_ARGS=()
 RUN_TESTS=0
@@ -52,7 +56,7 @@ if [ -f "$EXEC_PATH" ]; then
     if [ ! -x "$EXEC_PATH" ]; then
         chmod +x "$EXEC_PATH" 2>/dev/null || true
     fi
-    cd "$SCRIPT_DIR"
+    cd "$(dirname "$EXEC_PATH")"
     exec "$EXEC_PATH" "${EXTRA_ARGS[@]}"
 fi
 

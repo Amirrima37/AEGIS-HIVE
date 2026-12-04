@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BuildingData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/buildings/building_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/positron_accelerator.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"positron_accelerator"
+toolbar_category = &"production"
+toolbar_order = 230
+toolbar_tabs = PackedStringArray("power", "megaprojects")
+display_name = "Позитронный ускоритель"
+description = "Мегапроект энергетики: кольцевой ускоритель частиц, вырабатывающий +40 МВт чистой энергии."
+icon = ExtResource("2_sprite")
+sprite = ExtResource("2_sprite")
+tile_size = Vector2i(2, 2)
+cost_ore = 450
+cost_materials = 380
+cost_energy_initial = 90
+energy_production = 40
+energy_consumption = 0
+power_priority = 0
+ore_production = 0
+ore_consumption = 0
+materials_production = 0
+materials_consumption = 0
+population_capacity = 0
+workers_required = 10
+research_points_production = 0
+max_hp = 350
+allowed_layers = "any"
+is_structural = false
+unlocks_layer_above = false
+unlocks_layer_below = false
+required_tech_id = &"positron_accel_tech"
+network_type = "power_source"
+is_connector = false
+connection_range = 1
+throughput = 0
+connects_layers = false
+base_offset_y = 0.0
+is_defense = false
+defense_role = ""
+is_solid = false
+visual_cluster_group = &"megaproject"
+supports_rotation = false
+anchor_sockets_id = &"sock_positron_accel"

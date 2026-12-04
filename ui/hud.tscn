@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://ui/command_panel.gd" id="7_cmd"]
 
 [node name="HUD" type="CanvasLayer"]
+layer = 2
 script = ExtResource("1_hud")
 
 [node name="TopBar" type="PanelContainer" parent="."]

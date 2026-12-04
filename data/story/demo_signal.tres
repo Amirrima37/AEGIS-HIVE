@@ -1,0 +1,54 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/story_event.gd" id="1_event"]
+[ext_resource type="Script" path="res://scripts/story/story_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://scripts/story/story_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/story/demo_dispatcher.tres" id="4_actor"]
+
+[sub_resource type="Resource" id="Line_call"]
+script = ExtResource("2_line")
+actor = ExtResource("4_actor")
+text = "Командный центр, приём. Внизу кто-то включил допотопный маяк. Я уже три смены принимаю от него один и тот же сигнал."
+next_line = &"decision"
+
+[sub_resource type="Resource" id="Choice_check"]
+script = ExtResource("3_choice")
+id = &"check"
+text = "Проверим сигнал. Передайте частоту."
+next_line = &"check"
+set_flags = Dictionary[StringName, String]({&"demo_beacon": "check"})
+
+[sub_resource type="Resource" id="Choice_defer"]
+script = ExtResource("3_choice")
+id = &"defer"
+text = "Отложим до следующей смены."
+next_line = &"defer"
+set_flags = Dictionary[StringName, String]({&"demo_beacon": "defer"})
+
+[sub_resource type="Resource" id="Line_decision"]
+script = ExtResource("2_line")
+actor = ExtResource("4_actor")
+text = "Похоже на телеметрию старой буровой. Могу настроить приёмник и сопоставить сигнал с показаниями нашей следующей установки. Как поступим?"
+choices = Array[ExtResource("3_choice")]([SubResource("Choice_check"), SubResource("Choice_defer")])
+
+[sub_resource type="Resource" id="Line_check"]
+script = ExtResource("2_line")
+actor = ExtResource("4_actor")
+text = "Частоту передала. Когда разместите новую буровую установку, я выйду на связь с результатом."
+
+[sub_resource type="Resource" id="Line_defer"]
+script = ExtResource("2_line")
+actor = ExtResource("4_actor")
+text = "Принято. Положу запись в архив и освобожу частоту. Конец связи."
+
+[resource]
+script = ExtResource("1_event")
+id = &"demo_signal"
+once_per_colony = false
+entry_line = &"call"
+lines = Dictionary[StringName, ExtResource("2_line")]({
+&"call": SubResource("Line_call"),
+&"decision": SubResource("Line_decision"),
+&"check": SubResource("Line_check"),
+&"defer": SubResource("Line_defer")
+})

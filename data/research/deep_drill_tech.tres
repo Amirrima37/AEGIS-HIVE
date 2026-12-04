@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TechData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/research/tech_data.gd" id="1_tech"]
+
+[resource]
+script = ExtResource("1_tech")
+id = &"deep_drill_tech"
+title = "Буровая «Сердце»"
+description = "Проект мегаструктуры: сверхглубокая промышленная буровая для массовой добычи руды и композитов."
+branch = "infrastructure"
+cost_ore = 280
+cost_materials = 240
+cost_entity_cores = 6
+ticks_required = 40
+prerequisites = Array[StringName]([&"deep_drilling"])
+min_stage = 5
+unlocks_building = &"deep_drill"
+effect_description = "Разблокировка мегапроекта Буровая «Сердце»"

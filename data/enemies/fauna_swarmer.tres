@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemy_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/fauna_swarmer.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"fauna_swarmer"
+display_name = "Рой-грызун"
+enemy_role = "swarmer"
+sprite = ExtResource("2_sprite")
+tile_size = Vector2i(1, 1)
+max_hp = 90
+anomaly_shield_hp = 0
+move_speed = 3.2
+attack_damage = 18
+attack_interval = 0.8
+target_priority = "conduit_first"
+spawns_underground = false
+core_drop = 0
+base_offset_y = -18.0
